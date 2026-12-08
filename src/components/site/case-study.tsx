@@ -78,8 +78,9 @@ export function CaseStudy({
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted-foreground">
             {project.caseSlug === 'biobuild' ? (
               <>
-                <span className="text-foreground">Natural Building · Philippine-Made.</span> Bamboo,
-                ecocrete, and rice-husk blocks — explained plainly, from San Carlos City.
+                <span className="text-foreground">Natural Building · Philippine-Made.</span> Bamboo
+                frames and rice-husk fiber blocks with a lime-dominant binder — explained plainly,
+                from San Carlos City.
               </>
             ) : (
               project.summary
