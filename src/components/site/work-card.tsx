@@ -50,6 +50,8 @@ export function WorkCard({
       style={equalHeight ? { minHeight: 'var(--rail-media, auto)' } : undefined}
       className={cn(
         'relative w-full',
+        // Overlap the next block by 1px so hover scale cannot open a hairline seam.
+        item.status === 'filled' && item.imageUrl && '-mb-px',
         equalHeight && 'flex h-auto flex-col justify-center overflow-hidden bg-card',
         !equalHeight && layout === 'rail' && 'flex grow flex-col justify-center',
         !equalHeight && lockAspect && 'overflow-hidden',
@@ -68,37 +70,28 @@ export function WorkCard({
               )}
             />
           ) : null}
-          {equalHeight ? (
-            <Image
-              src={item.imageUrl}
-              alt={item.imageAlt || item.title}
-              fill
-              sizes="(min-width: 1024px) 46vw, 86vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
-              priority
-            />
-          ) : (
+          <div className="absolute inset-0 overflow-hidden">
             <Image
               src={item.imageUrl}
               alt={item.imageAlt || item.title}
               fill
               sizes={
-                layout === 'rail'
+                equalHeight || layout === 'rail'
                   ? '(min-width: 1024px) 46vw, 86vw'
                   : '(min-width: 1024px) 33vw, 100vw'
               }
               className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
-              priority={layout === 'rail'}
+              priority={equalHeight || layout === 'rail'}
             />
-          )}
+          </div>
           <div
-            className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,var(--card))]"
+            className="pointer-events-none absolute inset-0 -bottom-px bg-[linear-gradient(180deg,transparent_40%,var(--card))]"
             aria-hidden="true"
           />
           {item.mediaBadge ? (
             <Badge
               variant="moss"
-              className="absolute top-4 left-4 h-auto bg-background/70 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] uppercase backdrop-blur"
+              className="absolute top-4 left-4 z-10 h-auto bg-background/70 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] uppercase backdrop-blur"
             >
               <span className="size-1.5 rounded-full bg-moss" aria-hidden="true" />
               {item.mediaBadge}
