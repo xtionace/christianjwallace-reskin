@@ -50,7 +50,7 @@ export function WorkCard({
       style={equalHeight ? { minHeight: 'var(--rail-media, auto)' } : undefined}
       className={cn(
         'relative w-full',
-        equalHeight && 'flex h-auto flex-col justify-center bg-card',
+        equalHeight && 'flex h-auto flex-col justify-center overflow-hidden bg-card',
         !equalHeight && layout === 'rail' && 'flex grow flex-col justify-center',
         !equalHeight && lockAspect && 'overflow-hidden',
         !equalHeight && lockAspect && (layout === 'rail' ? 'aspect-[16/10] min-h-0' : mediaAspect),
@@ -61,20 +61,22 @@ export function WorkCard({
           {equalHeight ? (
             <div
               data-rail-media-content=""
+              aria-hidden="true"
               className={cn(
-                'relative w-full shrink-0',
+                'w-full shrink-0',
                 layout === 'rail' ? 'aspect-[16/10]' : mediaAspect,
               )}
-            >
-              <Image
-                src={item.imageUrl}
-                alt={item.imageAlt || item.title}
-                fill
-                sizes="(min-width: 1024px) 46vw, 86vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
-                priority
-              />
-            </div>
+            />
+          ) : null}
+          {equalHeight ? (
+            <Image
+              src={item.imageUrl}
+              alt={item.imageAlt || item.title}
+              fill
+              sizes="(min-width: 1024px) 46vw, 86vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
+              priority
+            />
           ) : (
             <Image
               src={item.imageUrl}

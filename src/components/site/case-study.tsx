@@ -259,14 +259,18 @@ export function CaseStudy({
 
               {index === 2 && project.caseSlug === 'biobuild' ? (
                 <Reveal delay={0.1} className="mt-10">
-                  <figure className="overflow-hidden rounded-2xl border border-border">
+                  <figure className="max-w-md overflow-hidden rounded-2xl border border-border">
                     <div className="relative aspect-[16/10]">
                       <CardLoop
                         src="/media/biobuild-card-loop.mp4"
                         poster="/media/biobuild-video-poster.jpg"
-                        alt="BioBuild rice-husk block video still."
+                        alt="A flame on a BioBuild rice-husk block. The block is fire resistant."
                       />
                     </div>
+                    <figcaption className="border-t border-border bg-card px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+                      Rice-husk blocks are fire resistant. A direct flame stays on the surface
+                      instead of catching the block.
+                    </figcaption>
                   </figure>
                 </Reveal>
               ) : null}

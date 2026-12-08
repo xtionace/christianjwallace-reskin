@@ -82,7 +82,10 @@ export function SiteHeader({ settings }: { settings: SiteSettingsContent }) {
               {settings.previewBadge}
             </Badge>
           ) : null}
-          <CtaLink href={settings.primaryCtaHref} className="hidden sm:inline-flex">
+          <CtaLink
+            href={settings.primaryCtaHref}
+            className="hidden h-9 gap-1.5 px-4 text-sm has-data-[icon=inline-end]:pr-3 sm:inline-flex [&_svg:not([class*='size-'])]:size-3.5"
+          >
             {settings.primaryCtaLabel}
           </CtaLink>
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>

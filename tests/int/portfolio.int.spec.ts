@@ -18,9 +18,9 @@ describe('portfolio content', () => {
   it('uses the San Carlos City BioBuild captions', () => {
     const biobuild = defaultPortfolio.projects.find((project) => project.caseSlug === 'biobuild')
     expect(biobuild?.gallery.map((item) => item.caption)).toEqual([
-      'Slab pour, San Carlos City',
-      'Post clusters on piers, slab pour',
-      '',
+      'Bamboo frame, San Carlos City',
+      'Rice-husk fiber block',
+      'Fiber in the block face',
     ])
     const text = JSON.stringify(biobuild)
     expect(text).not.toContain('Plate 01')
