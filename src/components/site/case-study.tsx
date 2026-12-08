@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Check, ShieldCheck } from 'lucide-react'
 
+import { CardLoop } from '@/components/site/card-loop'
 import { CaseMeta } from '@/components/site/case-meta'
 import { ClosingCta } from '@/components/site/closing-cta'
 import { CtaLink } from '@/components/site/cta-link'
@@ -238,6 +239,20 @@ export function CaseStudy({
                       </li>
                     ))}
                   </ul>
+                </Reveal>
+              ) : null}
+
+              {index === 2 && project.caseSlug === 'biobuild' ? (
+                <Reveal delay={0.1} className="mt-10">
+                  <figure className="overflow-hidden rounded-2xl border border-border">
+                    <div className="relative aspect-[16/10]">
+                      <CardLoop
+                        src="/media/biobuild-card-loop.mp4"
+                        poster="/media/biobuild-video-poster.jpg"
+                        alt="BioBuild rice-husk block video still."
+                      />
+                    </div>
+                  </figure>
                 </Reveal>
               ) : null}
 

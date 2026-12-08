@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Lock, Plus } from 'lucide-react'
 
-import { CardLoop } from '@/components/site/card-loop'
 import { CardVisual, hasCardVisual } from '@/components/site/card-visuals'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
@@ -21,13 +20,11 @@ const shell: Record<WorkStatus, string> = {
 export function WorkCard({
   item,
   layout = 'grid',
-  playLoop = false,
   cardBlurb,
   headingLevel = 'h3',
 }: {
   item: ProjectContent
   layout?: 'rail' | 'grid'
-  playLoop?: boolean
   cardBlurb?: string
   headingLevel?: 'h2' | 'h3'
 }) {
@@ -51,26 +48,16 @@ export function WorkCard({
     >
       {item.status === 'filled' && item.imageUrl ? (
         <>
-          {playLoop ? (
-            <CardLoop
-              src="/media/biobuild-card-loop.mp4"
-              poster="/media/biobuild-card-poster.jpg"
-              alt="BioBuild Systems homepage."
-            />
-          ) : (
-            <Image
-              src={item.imageUrl}
-              alt={item.imageAlt || item.title}
-              fill
-              sizes={
-                layout === 'rail'
-                  ? '(min-width: 1024px) 46vw, 86vw'
-                  : '(min-width: 1024px) 33vw, 100vw'
-              }
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
-              priority={layout === 'rail'}
-            />
-          )}
+          <Image
+            src={item.imageUrl}
+            alt={item.imageAlt || item.title}
+            fill
+            sizes={
+              layout === 'rail' ? '(min-width: 1024px) 46vw, 86vw' : '(min-width: 1024px) 33vw, 100vw'
+            }
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
+            priority={layout === 'rail'}
+          />
           <div
             className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,var(--card))]"
             aria-hidden="true"
