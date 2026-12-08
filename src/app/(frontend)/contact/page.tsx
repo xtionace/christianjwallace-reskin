@@ -79,7 +79,16 @@ export default async function ContactPage() {
                     {book?.meta ?? 'Request a time'}
                   </CtaLink>
                 </div>
-              ) : null}
+              ) : (
+                <p className="mt-7 text-sm text-muted-foreground">
+                  <a
+                    href="#contact-form"
+                    className="rounded-sm text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  >
+                    To set up a call, mention it in your note and I&apos;ll send times.
+                  </a>
+                </p>
+              )}
             </div>
           </section>
 

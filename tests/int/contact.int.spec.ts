@@ -113,6 +113,10 @@ describe('POST /api/contact', () => {
   })
 
   it('returns 429 after the rate limit', async () => {
+    process.env.CONTACT_WEBHOOK_URL = 'https://hooks.example.test/contact'
+    process.env.CONTACT_WEBHOOK_KEY = 'secret-test-key'
+    vi.mocked(fetch).mockResolvedValue(new Response('ok', { status: 200 }))
+
     for (let i = 0; i < RATE_LIMIT_MAX; i += 1) {
       const res = await POST(request(body(), '203.0.113.50'))
       expect(res.status).toBe(200)
@@ -121,12 +125,15 @@ describe('POST /api/contact', () => {
     expect(blocked.status).toBe(429)
   })
 
-  it('logs and returns 200 when webhook env is missing', async () => {
+  it('logs and returns 503 when webhook env is missing', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const info = vi.spyOn(console, 'info').mockImplementation(() => {})
     const res = await POST(request(body()))
-    expect(res.status).toBe(200)
-    await expect(res.json()).resolves.toEqual({ ok: true })
+    expect(res.status).toBe(503)
+    await expect(res.json()).resolves.toEqual({
+      ok: false,
+      error: "That didn't go through. Please copy my email above and write to me directly.",
+    })
     expect(fetch).not.toHaveBeenCalled()
     expect(info).toHaveBeenCalled()
     expect(warn).toHaveBeenCalled()
@@ -177,16 +184,19 @@ describe('POST /api/contact', () => {
     expect(sent.company).toBe('')
   })
 
-  it('returns 502 when the webhook fails', async () => {
+  it('returns 503 when the webhook fails', async () => {
     process.env.CONTACT_WEBHOOK_URL = 'https://hooks.example.test/contact'
     process.env.CONTACT_WEBHOOK_KEY = 'secret-test-key'
     vi.mocked(fetch).mockResolvedValue(new Response('nope', { status: 500 }))
     vi.spyOn(console, 'error').mockImplementation(() => {})
 
     const res = await POST(request(body()))
-    expect(res.status).toBe(502)
+    expect(res.status).toBe(503)
     const payload = await res.json()
-    expect(payload.ok).toBe(false)
+    expect(payload).toEqual({
+      ok: false,
+      error: "That didn't go through. Please copy my email above and write to me directly.",
+    })
     expect(JSON.stringify(payload)).not.toContain('secret-test-key')
   })
 })

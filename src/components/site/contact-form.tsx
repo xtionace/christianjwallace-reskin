@@ -20,6 +20,9 @@ import { COMPANY_MAX_LENGTH } from '@/lib/contact-constants'
 
 type FieldErrors = { name?: string; email?: string; company?: string; message?: string }
 
+const DELIVERY_ERROR =
+  "That didn't go through. Please copy my email above and write to me directly."
+
 type ContactFormProps = {
   projectTypes: string[]
   title: string
@@ -90,7 +93,7 @@ export function ContactForm({
 
       if (!response.ok || !result?.ok) {
         setSent(false)
-        setFormError(result?.error || 'Could not send the message. Please try again.')
+        setFormError(result?.error || DELIVERY_ERROR)
         return
       }
 
@@ -99,14 +102,18 @@ export function ContactForm({
       setStartedAt(Date.now())
     } catch {
       setSent(false)
-      setFormError('Could not send the message. Please try again.')
+      setFormError(DELIVERY_ERROR)
     } finally {
       setPending(false)
     }
   }
 
   return (
-    <section aria-labelledby="form-title" className="luminous rounded-3xl bg-card p-7 md:p-9">
+    <section
+      id="contact-form"
+      aria-labelledby="form-title"
+      className="luminous scroll-mt-24 rounded-3xl bg-card p-7 md:p-9"
+    >
       <h2 id="form-title" className="font-display text-2xl font-semibold text-foreground">
         {title}
       </h2>

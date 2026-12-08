@@ -6,6 +6,9 @@ import {
 
 export const runtime = 'nodejs'
 
+const DELIVERY_ERROR =
+  "That didn't go through. Please copy my email above and write to me directly."
+
 type WebhookBody = {
   source: string
   name: string
@@ -68,7 +71,12 @@ export async function POST(request: Request) {
     console.warn(
       '[contact] CONTACT_WEBHOOK_URL or CONTACT_WEBHOOK_KEY is not set; message logged only.',
     )
-    return json(200, { ok: true })
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(
+        '[contact] Dev: form will show an error until both webhook env vars are set.',
+      )
+    }
+    return json(503, { ok: false, error: DELIVERY_ERROR })
   }
 
   try {
@@ -83,11 +91,11 @@ export async function POST(request: Request) {
 
     if (!upstream.ok) {
       console.error('[contact] webhook failed', { status: upstream.status })
-      return json(502, { ok: false, error: 'Could not send the message. Please try again.' })
+      return json(503, { ok: false, error: DELIVERY_ERROR })
     }
   } catch (error) {
     console.error('[contact] webhook error', error instanceof Error ? error.message : 'unknown')
-    return json(502, { ok: false, error: 'Could not send the message. Please try again.' })
+    return json(503, { ok: false, error: DELIVERY_ERROR })
   }
 
   return json(200, { ok: true })

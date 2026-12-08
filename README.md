@@ -61,7 +61,7 @@ The copy comes from the E scrape plus the résumé and BioBuild facts. It does n
 
 ## Contact
 
-The contact form posts to `/api/contact`. The route validates the fields, rate-limits by IP, logs the message, and forwards it to `CONTACT_WEBHOOK_URL` with `CONTACT_WEBHOOK_KEY` when those are set. Until Tank adds them, the form still returns success after logging. “Request a time” uses `NEXT_PUBLIC_BOOKING_URL` (Google Calendar booking); if unset, that button is hidden. The email row is plain text plus Copy — no `mailto:` on the contact page.
+The contact form posts to `/api/contact`. The route validates the fields, rate-limits by IP, logs the message, and forwards it to `CONTACT_WEBHOOK_URL` with `CONTACT_WEBHOOK_KEY` when those are set. Until Tank sets both, `/api/contact` returns 503 and the form shows an error (the payload is still logged). “Request a time” uses `NEXT_PUBLIC_BOOKING_URL` (Google Calendar booking); if unset, the book card links into the message form instead. The email row is plain text plus Copy — no `mailto:` on the contact page.
 
 ## Environment
 
