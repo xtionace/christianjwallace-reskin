@@ -99,7 +99,7 @@ function roleCard(input: {
 }
 
 const biobuild: ProjectContent = {
-  index: '01',
+  index: '09',
   title: 'BioBuild Systems',
   client: 'biobuildsystems.com',
   status: 'filled',
@@ -116,7 +116,7 @@ const biobuild: ProjectContent = {
   liveLabel: 'biobuildsystems.com',
   ...projectChrome('filled'),
   showOnRail: true,
-  railOrder: 0,
+  railOrder: 8,
   role: 'Founder · Design & build',
   year: '2025 — Present',
   dates: '',
@@ -183,9 +183,9 @@ const biobuild: ProjectContent = {
     },
   ],
   plates: [],
-  nextHref: '/work/att',
-  nextIndex: '02',
-  nextTitle: 'AT&T',
+  nextHref: '',
+  nextIndex: '',
+  nextTitle: '',
   ndaNote: '',
   closing: bookClosing(
     'End of case',
@@ -196,7 +196,7 @@ const biobuild: ProjectContent = {
 }
 
 const att: ProjectContent = {
-  index: '02',
+  index: '01',
   title: 'AT&T',
   client: 'Principal Software Engineer',
   status: 'filled',
@@ -215,7 +215,7 @@ const att: ProjectContent = {
   ...projectChrome('filled'),
   mediaBadge: '',
   showOnRail: true,
-  railOrder: 1,
+  railOrder: 0,
   role: 'Principal Software Engineer',
   year: 'Sep 2023 — Present',
   dates: 'Sep 2023 — Present',
@@ -274,7 +274,7 @@ const att: ProjectContent = {
   gallery: [],
   plates: [],
   nextHref: '/work/t-mobile',
-  nextIndex: '03',
+  nextIndex: '02',
   nextTitle: 'T-Mobile',
   ndaNote: '',
   closing: bookClosing(
@@ -286,7 +286,7 @@ const att: ProjectContent = {
 }
 
 const tmobile: ProjectContent = {
-  index: '03',
+  index: '02',
   title: 'T-Mobile',
   client: 'Front End Developer IV',
   status: 'filled',
@@ -305,7 +305,7 @@ const tmobile: ProjectContent = {
   ...projectChrome('filled'),
   mediaBadge: '',
   showOnRail: true,
-  railOrder: 2,
+  railOrder: 1,
   role: 'Front End Developer IV',
   year: '2020 — Sep 2023',
   dates: '2020 — Sep 2023',
@@ -672,11 +672,10 @@ export const defaultPortfolio: Portfolio = {
   },
   pages: [home, work, about, contact],
   projects: [
-    biobuild,
     att,
     tmobile,
     roleCard({
-      index: '04',
+      index: '03',
       title: 'Microsoft',
       slug: 'xbox',
       role: 'Senior Web Application Developer',
@@ -687,7 +686,7 @@ export const defaultPortfolio: Portfolio = {
       tags: ['AngularJS', 'Xbox'],
     }),
     roleCard({
-      index: '05',
+      index: '04',
       title: 'Winshuttle',
       slug: 'winshuttle',
       role: 'Senior Software Engineer',
@@ -698,7 +697,7 @@ export const defaultPortfolio: Portfolio = {
       tags: ['React', 'Redux'],
     }),
     roleCard({
-      index: '06',
+      index: '05',
       title: 'OptumCare',
       slug: 'optumcare',
       role: 'Senior Web Application Developer',
@@ -709,7 +708,7 @@ export const defaultPortfolio: Portfolio = {
       tags: ['HTML5', 'Angular'],
     }),
     roleCard({
-      index: '07',
+      index: '06',
       title: 'McGraw-Hill',
       slug: 'mcgraw-hill',
       role: 'Senior Interactive Engineer',
@@ -720,7 +719,7 @@ export const defaultPortfolio: Portfolio = {
       tags: ['HTML5'],
     }),
     roleCard({
-      index: '08',
+      index: '07',
       title: 'Amazon',
       slug: 'kindle',
       role: 'Senior Front-End Web Designer/Developer',
@@ -731,7 +730,7 @@ export const defaultPortfolio: Portfolio = {
       tags: ['Kindle Fire', 'HTML/CSS'],
     }),
     roleCard({
-      index: '09',
+      index: '08',
       title: 'Fusion Partners',
       slug: 'fusion',
       role: 'Web Director',
@@ -741,6 +740,7 @@ export const defaultPortfolio: Portfolio = {
         'Web Director at a marketing agency for master-planned real estate communities. Client sites and CMS work, including a Seattle Housing Authority campaign that sold 19 homes opening weekend.',
       tags: ['CMS'],
     }),
+    biobuild,
   ],
 }
 

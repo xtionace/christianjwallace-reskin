@@ -38,7 +38,30 @@ describe('portfolio content', () => {
     expect(aboutNow?.meta).toBe('AT&T · Sep 2023 — Present')
     expect(att?.year).toBe('Sep 2023 — Present')
     expect(att?.dates).toBe('Sep 2023 — Present')
+    expect(att?.index).toBe('01')
     expect(siteText).not.toMatch(/\bSWE\b/)
+    expect(defaultPortfolio.projects.map((project) => project.title)).toEqual([
+      'AT&T',
+      'T-Mobile',
+      'Microsoft',
+      'Winshuttle',
+      'OptumCare',
+      'McGraw-Hill',
+      'Amazon',
+      'Fusion Partners',
+      'BioBuild Systems',
+    ])
+    expect(defaultPortfolio.projects.map((project) => project.index)).toEqual([
+      '01',
+      '02',
+      '03',
+      '04',
+      '05',
+      '06',
+      '07',
+      '08',
+      '09',
+    ])
   })
 
   it('uses the San Carlos City BioBuild captions', () => {

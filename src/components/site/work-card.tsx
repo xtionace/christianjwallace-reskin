@@ -246,14 +246,14 @@ export function WorkCard({
       )}
     >
       {item.status === 'filled' && !goldCase ? (
-        <span className="absolute inset-y-0 left-0 z-20 w-[3px] bg-moss" aria-hidden="true" />
+        <span className="pointer-events-none absolute inset-y-0 left-0 z-30 w-[3px] bg-moss" aria-hidden="true" />
       ) : null}
       {goldCase || item.status === 'summary' || item.status === 'card' ? (
-        <span className="absolute inset-y-0 left-0 z-20 w-[3px] bg-primary" aria-hidden="true" />
+        <span className="pointer-events-none absolute inset-y-0 left-0 z-30 w-[3px] bg-primary" aria-hidden="true" />
       ) : null}
       {item.status === 'tbd' ? (
         <span
-          className="absolute inset-y-0 left-0 z-20 w-[3px] origin-top scale-y-0 bg-crimson transition-transform duration-500 group-hover:scale-y-100 motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-y-0 left-0 z-30 w-[3px] origin-top scale-y-0 bg-crimson transition-transform duration-500 group-hover:scale-y-100 motion-reduce:transition-none"
           aria-hidden="true"
         />
       ) : null}
