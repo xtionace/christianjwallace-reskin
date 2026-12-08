@@ -11,9 +11,8 @@ export default async function HomePage() {
   const portfolio = await getPortfolio()
   const page = pageBySlug(portfolio.pages, 'home')
   const selected = block(page, 'selected')
+  // Home Selected Work shows the full work list, in portfolio order.
   const rail = portfolio.projects
-    .filter((project) => project.showOnRail)
-    .sort((a, b) => a.railOrder - b.railOrder)
 
   return (
     <>

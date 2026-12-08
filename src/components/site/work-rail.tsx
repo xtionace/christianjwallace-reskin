@@ -39,12 +39,12 @@ export function WorkRail({ items, label }: { items: ProjectContent[]; label?: st
     const track = trackRef.current
     if (!track) return
     const children = Array.from(track.children) as HTMLElement[]
-    const first = children[0]
-    if (!first) return
+    if (!children.length) return
+    const pad = Number.parseFloat(getComputedStyle(track).paddingInlineStart || '0') || 0
     let nearest = 0
     let best = Infinity
     children.forEach((child, index) => {
-      const distance = Math.abs(child.offsetLeft - first.offsetLeft - track.scrollLeft)
+      const distance = Math.abs(child.offsetLeft - pad - track.scrollLeft)
       if (distance < best) {
         best = distance
         nearest = index
@@ -66,12 +66,12 @@ export function WorkRail({ items, label }: { items: ProjectContent[]; label?: st
     if (!track) return
     const children = Array.from(track.children) as HTMLElement[]
     const clamped = Math.max(0, Math.min(children.length - 1, index))
-    const first = children[0]
     const target = children[clamped]
-    if (!first || !target) return
+    if (!target) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const pad = Number.parseFloat(getComputedStyle(track).paddingInlineStart || '0') || 0
     track.scrollTo({
-      left: target.offsetLeft - first.offsetLeft,
+      left: Math.max(0, target.offsetLeft - pad),
       behavior: reduce ? 'auto' : 'smooth',
     })
   }
