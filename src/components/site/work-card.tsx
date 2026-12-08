@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Lock, Plus } from 'lucide-react'
 
-import { CardLoop } from '@/components/site/card-loop'
 import { CardVisual, hasCardVisual } from '@/components/site/card-visuals'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
@@ -17,18 +16,6 @@ const shell: Record<WorkStatus, string> = {
   tbd: 'luminous bg-card group-hover:shadow-[0_30px_80px_-40px_rgba(196,69,54,0.7)]',
   reserved: 'border border-dashed border-white/12 bg-background/60',
 }
-
-/** Softens the carousel video into the card color. 32px at the top and bottom of the frame. */
-const videoEdgeFade = {
-  WebkitMaskImage:
-    'linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%)',
-  maskImage:
-    'linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%)',
-  WebkitMaskRepeat: 'no-repeat',
-  maskRepeat: 'no-repeat',
-  WebkitMaskSize: '100% 100%',
-  maskSize: '100% 100%',
-} as const
 
 /** Filled case studies use the wide card. Everything else uses the grid card. */
 export function workCardLayout(item: ProjectContent): 'rail' | 'grid' {
@@ -47,7 +34,6 @@ export function WorkCard({
   /** Home carousel only. Share one media-row height so the headings line up. */
   equalHeight?: boolean
 }) {
-  const playLoop = item.caseSlug === 'biobuild'
   const cardBlurb = item.cardSummary || item.summary
   const mediaAspect = layout === 'rail' ? 'aspect-[16/10]' : 'aspect-[4/3]'
   const linked = Boolean(item.href) && item.kind !== 'card' && item.kind !== 'reserved'
@@ -65,39 +51,30 @@ export function WorkCard({
       className={cn(
         'relative w-full',
         equalHeight && 'flex h-auto flex-col justify-center bg-card',
-        !equalHeight && layout === 'rail' && !playLoop && 'flex grow flex-col justify-center',
+        !equalHeight && layout === 'rail' && 'flex grow flex-col justify-center',
         !equalHeight && lockAspect && 'overflow-hidden',
-        // The BioBuild loop is 736×488. On the work page the box matches that frame.
-        // On the carousel the shared row may be taller, and the frame letterboxes inside it.
-        !equalHeight && playLoop && 'aspect-[736/488] bg-card',
-        !equalHeight &&
-          lockAspect &&
-          !playLoop &&
-          (layout === 'rail' ? 'aspect-[16/10] min-h-0' : mediaAspect),
+        !equalHeight && lockAspect && (layout === 'rail' ? 'aspect-[16/10] min-h-0' : mediaAspect),
       )}
     >
       {item.status === 'filled' && item.imageUrl ? (
         <>
-          {playLoop ? (
-            equalHeight ? (
-              <div
-                data-rail-media-content=""
-                className="relative aspect-[736/488] w-full shrink-0"
-                style={videoEdgeFade}
-              >
-                <CardLoop
-                  src="/media/biobuild-card-loop.mp4"
-                  poster="/media/biobuild-card-poster.jpg"
-                  alt="BioBuild Systems homepage."
-                />
-              </div>
-            ) : (
-              <CardLoop
-                src="/media/biobuild-card-loop.mp4"
-                poster="/media/biobuild-card-poster.jpg"
-                alt="BioBuild Systems homepage."
+          {equalHeight ? (
+            <div
+              data-rail-media-content=""
+              className={cn(
+                'relative w-full shrink-0',
+                layout === 'rail' ? 'aspect-[16/10]' : mediaAspect,
+              )}
+            >
+              <Image
+                src={item.imageUrl}
+                alt={item.imageAlt || item.title}
+                fill
+                sizes="(min-width: 1024px) 46vw, 86vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
+                priority
               />
-            )
+            </div>
           ) : (
             <Image
               src={item.imageUrl}
@@ -112,17 +89,10 @@ export function WorkCard({
               priority={layout === 'rail'}
             />
           )}
-          {equalHeight && playLoop ? null : (
-            <div
-              className={cn(
-                'absolute inset-0',
-                playLoop
-                  ? 'bg-[linear-gradient(180deg,transparent_82%,var(--card))]'
-                  : 'bg-[linear-gradient(180deg,transparent_40%,var(--card))]',
-              )}
-              aria-hidden="true"
-            />
-          )}
+          <div
+            className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,var(--card))]"
+            aria-hidden="true"
+          />
           {item.mediaBadge ? (
             <Badge
               variant="moss"

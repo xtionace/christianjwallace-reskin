@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { CaseStudy } from '@/components/site/case-study'
-import { caseProject } from '@/content/portfolio'
+import { caseProject, defaultPortfolio } from '@/content/portfolio'
 import type { ProjectContent } from '@/content/types'
 import { getPortfolio } from '@/lib/get-portfolio'
 import { pageMetadata } from '@/lib/page-metadata'
@@ -10,6 +10,14 @@ import { pageMetadata } from '@/lib/page-metadata'
 function publishedCase(project: ProjectContent | undefined) {
   return project && project.kind !== 'reserved' && project.kind !== 'card' ? project : undefined
 }
+
+export function generateStaticParams() {
+  return defaultPortfolio.projects
+    .filter((project) => project.kind !== 'reserved' && project.kind !== 'card')
+    .map((project) => ({ slug: project.caseSlug }))
+}
+
+export const dynamicParams = false
 
 type Args = {
   params: Promise<{ slug: string }>

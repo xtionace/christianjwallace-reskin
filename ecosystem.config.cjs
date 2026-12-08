@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- PM2 loads this file as CommonJS. */
 const path = require('path')
 
 require('dotenv').config({ path: path.join('/srv/christianjwallace/app', '.env') })
@@ -17,10 +18,6 @@ module.exports = {
       env: {
         NODE_ENV: 'production',
         PORT: '3001',
-        PAYLOAD_MEDIA_DIR: '/srv/christianjwallace/media',
-        PAYLOAD_SECRET: process.env.PAYLOAD_SECRET,
-        DATABASE_URI: process.env.DATABASE_URI,
-        NEXT_PUBLIC_SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL,
       },
     },
   ],

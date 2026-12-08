@@ -24,8 +24,6 @@ const display = Bricolage_Grotesque({
   variable: '--font-display',
 })
 
-export const dynamic = 'force-dynamic'
-
 const description =
   'Christian Wallace makes complex products feel simple, and he builds the systems that keep them that way.'
 

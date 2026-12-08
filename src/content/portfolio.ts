@@ -17,7 +17,7 @@ export function projectChrome(status: WorkStatus): { statusLabel: string; mediaB
   return { statusLabel: 'Reserved', mediaBadge: '' }
 }
 
-/** Magic Patterns CDN plates already used by template E. Do not replace with stock photos. */
+/** Real construction photos from the San Carlos City build (Dec 4 2026). No AI images. */
 export const BIOBUILD_HERO = '/media/biobuild-hero.jpg'
 export const BIOBUILD_MATERIALS = '/media/biobuild-materials.jpg'
 export const BIOBUILD_DETAIL = '/media/biobuild-detail.jpg'
@@ -110,7 +110,8 @@ const biobuild: ProjectContent = {
   tags: ['Founder', 'Brand', 'Web design', 'Frontend'],
   href: '/work/biobuild',
   imageUrl: BIOBUILD_HERO,
-  imageAlt: 'Bamboo-framed house with rice-husk block walls set in green Philippine hills at dusk',
+  imageAlt:
+    'Two workers finishing a poured concrete slab inside a raised bamboo frame in San Carlos City',
   liveUrl: 'https://biobuildsystems.com',
   liveLabel: 'biobuildsystems.com',
   ...projectChrome('filled'),
@@ -164,19 +165,19 @@ const biobuild: ProjectContent = {
   gallery: [
     {
       url: BIOBUILD_HERO,
-      alt: 'Bamboo-framed house with rice-husk block walls set in green Philippine hills at dusk',
-      caption: 'Plate 01 — Visual direction',
+      alt: 'Two workers finishing a poured concrete slab inside a raised bamboo frame in San Carlos City',
+      caption: 'Slab pour, San Carlos City',
       placement: 'hero',
     },
     {
       url: BIOBUILD_MATERIALS,
-      alt: 'Bamboo poles, ecocrete bricks, and rice-husk blocks on a dark surface',
-      caption: 'Bamboo · Ecocrete · Rice-husk blocks',
+      alt: 'Bamboo posts standing on concrete piers while the slab is poured around them',
+      caption: 'Post clusters on piers, slab pour',
       placement: 'problem',
     },
     {
       url: BIOBUILD_DETAIL,
-      alt: 'Detail of lashed bamboo beams meeting a rice-husk block wall',
+      alt: 'Bamboo roof frame with beams joined at a post cluster',
       caption: '',
       placement: 'approach',
     },
@@ -637,8 +638,8 @@ const contact: PageDoc = {
     { key: 'form-note', body: 'No phone needed. Email only.' },
     {
       key: 'form-success',
-      title: 'Message saved.',
-      body: 'Thanks. I will reply personally from',
+      title: 'Email draft ready.',
+      body: 'Your email app should open with this note. If it does not, write to',
     },
   ],
 }
