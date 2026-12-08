@@ -11,6 +11,10 @@ import { cn } from '@/lib/utils'
 const railPadding =
   'max(var(--space-section), calc((100vw - 1320px) / 2 + var(--space-section)))'
 
+function slidesOf(track: HTMLElement) {
+  return Array.from(track.querySelectorAll<HTMLElement>('[data-rail-slide]'))
+}
+
 export function WorkRail({ items, label }: { items: ProjectContent[]; label?: string }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -31,26 +35,36 @@ export function WorkRail({ items, label }: { items: ProjectContent[]; label?: st
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(track)
-    Array.from(track.children).forEach((child) => observer.observe(child))
+    slidesOf(track).forEach((child) => observer.observe(child))
     return () => observer.disconnect()
   }, [items])
+
+  // Layout-based target so every slide (including the last) has a distinct scrollLeft.
+  // getBoundingClientRect math collapses the final cards onto max scroll without a trailing spacer.
+  const slideLeft = useCallback((track: HTMLElement, target: HTMLElement, slides: HTMLElement[]) => {
+    const first = slides[0]
+    if (!first) return 0
+    const max = Math.max(0, track.scrollWidth - track.clientWidth)
+    return Math.max(0, Math.min(max, target.offsetLeft - first.offsetLeft))
+  }, [])
 
   const updateActive = useCallback(() => {
     const track = trackRef.current
     if (!track) return
-    const children = Array.from(track.children) as HTMLElement[]
-    if (!children.length) return
+    const slides = slidesOf(track)
+    if (!slides.length) return
     const pad = Number.parseFloat(getComputedStyle(track).paddingInlineStart || '0') || 0
+    const origin = track.getBoundingClientRect().left + pad
     let nearest = 0
     let best = Infinity
-    children.forEach((child, index) => {
-      const distance = Math.abs(child.offsetLeft - pad - track.scrollLeft)
+    slides.forEach((child, index) => {
+      const distance = Math.abs(child.getBoundingClientRect().left - origin)
       if (distance < best) {
         best = distance
         nearest = index
       }
     })
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) nearest = children.length - 1
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) nearest = slides.length - 1
     setActive(nearest)
   }, [])
 
@@ -64,14 +78,16 @@ export function WorkRail({ items, label }: { items: ProjectContent[]; label?: st
   const goTo = (index: number) => {
     const track = trackRef.current
     if (!track) return
-    const children = Array.from(track.children) as HTMLElement[]
-    const clamped = Math.max(0, Math.min(children.length - 1, index))
-    const target = children[clamped]
+    const slides = slidesOf(track)
+    if (!slides.length) return
+    const clamped = Math.max(0, Math.min(slides.length - 1, index))
+    const target = slides[clamped]
     if (!target) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const pad = Number.parseFloat(getComputedStyle(track).paddingInlineStart || '0') || 0
+    // Optimistic index so Previous/Next stay correct while smooth-scroll settles.
+    setActive(clamped)
     track.scrollTo({
-      left: Math.max(0, target.offsetLeft - pad),
+      left: slideLeft(track, target, slides),
       behavior: reduce ? 'auto' : 'smooth',
     })
   }
@@ -106,15 +122,19 @@ export function WorkRail({ items, label }: { items: ProjectContent[]; label?: st
         {items.map((item, index) => (
           <div
             key={item.index}
-            className={cn(
-              'flex shrink-0 flex-col self-stretch',
-              index === 0 ? 'w-[86%] sm:w-[64%] lg:w-[46%]' : 'w-[80%] sm:w-[48%] lg:w-[32%]',
-            )}
+            data-rail-slide=""
+            className="flex w-[80%] shrink-0 flex-col self-stretch sm:w-[48%] lg:w-[32%]"
             aria-label={`Slide ${index + 1} of ${items.length}`}
           >
             <WorkCard item={item} layout={workCardLayout(item)} equalHeight />
           </div>
         ))}
+        {/* Trailing space so the last card can snap to the padded start — without it,
+            the final few cards share the same max scrollLeft and Previous sticks. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none w-[80%] shrink-0 sm:w-[48%] lg:w-[68%]"
+        />
       </div>
 
       <div className="site-container mt-2 flex items-center justify-between">
