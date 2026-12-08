@@ -26,7 +26,7 @@ The abandoned plan treated the SQL in `src/migrations` as SQLite (`strftime`, ba
 
 Neon was the later Postgres option if the schema were regenerated for `@payloadcms/db-postgres`. It was not wired up. Under that SQLite adapter, a `postgres://` or `postgresql://` string in `DATABASE_URL` or `DATABASE_URI` was ignored so it could not be passed to the SQLite client. That guard is gone with the adapter.
 
-Historical. Uploads were kept out of object storage. The BioBuild photos and the case-study video live in `public/` and ship with the deployment. There is no media collection and no Blob store.
+Historical. Uploads were kept out of object storage. The BioBuild photos live in `public/` and ship with the deployment. There is no media collection and no Blob store.
 
 ## Database comparison
 

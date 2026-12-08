@@ -2,7 +2,7 @@
 
 Personal portfolio for **Christian Wallace**. The front end is template letter **E (Kinetic Craft Chromatic)**: a dark cinematic craft site, solid gold calls to action, an ink-wash accent, and a Selected Work rail.
 
-Next.js App Router, Tailwind CSS, and shadcn/ui. Copy lives in `src/content/portfolio.ts`. Pictures and the BioBuild video live in `public/media`. There is no CMS and no database. Self-hosting on the DreamHost VPS is `docs/self-hosting.md`. Do not deploy or change DNS from this codebase.
+Next.js App Router, Tailwind CSS, and shadcn/ui. Copy lives in `src/content/portfolio.ts`. BioBuild photos live in `public/media` (`biobuild-*-v2.jpg`). There is no CMS and no database. Self-hosting on the DreamHost VPS is `docs/self-hosting.md`. Do not deploy or change DNS from this codebase.
 
 ## Stack
 
@@ -55,7 +55,7 @@ Edit `src/content/portfolio.ts` and commit it. The public site reads that file d
 - **Site settings** — name, email (`contact@christianjwallace.com`), LinkedIn, location, nav, footer, the sticky “Get in touch” label. Do not add a personal phone.
 - **Pages** — Home, Work, About, and Contact copy. Blocks are keyed (`hero-line-1`, `log-heading`, `scroll-cue`, `selected`, `process`, `process-prefix`, `form-01`, `closing`, …). Change the words; leave the keys in place so the layout can find them.
 - **Projects** — the work index. BioBuild, AT&T, and T-Mobile are filled case studies. Earlier roles are short cards with coded illustrations, not photos. Cards with **Show on rail** appear in the homepage Selected Work rail.
-- **Media** — files in `public/media`. The BioBuild photos, the case-study video, and its poster are there. Do not invent logos or stock photos.
+- **Media** — files in `public/media`. BioBuild uses real San Carlos City photos: hero (`biobuild-hero-v2.jpg`), problem (`biobuild-materials-v2.jpg`), approach (`biobuild-detail-v2.jpg`). The home and work-index cards use the hero. Do not invent logos, stock photos, or AI images.
 
 The copy comes from the E scrape plus the résumé and BioBuild facts. It does not invent metrics, client case studies, or a phone number.
 
@@ -97,7 +97,7 @@ Preview responses send `noindex, nofollow` when `VERCEL_ENV` is `preview` (robot
 - T-Mobile is a case study from the interview notes: consumer design system, a Metro theme on the same components, and color tokens for iOS, Android, and web. The diagram is coded. No screenshots and no internal tool names.
 - Earlier employers are short cards. The Xbox card illustrates four public 2017 titles (Halo Wars 2, Cuphead, Forza Motorsport 7, Super Lucky's Tale) with release dates checked against Wikipedia and Xbox Wire. The statuses are illustration labels.
 - There are no reserved slots. Tru-Line is not listed.
-- BioBuild images are real construction photos from the San Carlos City build, stored in `public/media`. The card shows a still. The short video plays on the case study.
+- BioBuild images are real construction photos from the San Carlos City build, stored in `public/media` under `-v2` names so the Next image cache cannot keep old AI plates.
 - No public phone number.
 - The contact form opens a mailto draft. It does not store the message and it does not send mail.
 - Earlier résumé roles and education are on About as lineage, not as case studies.

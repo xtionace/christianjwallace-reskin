@@ -18,12 +18,19 @@ describe('portfolio content', () => {
   it('uses the San Carlos City BioBuild captions', () => {
     const biobuild = defaultPortfolio.projects.find((project) => project.caseSlug === 'biobuild')
     expect(biobuild?.gallery.map((item) => item.caption)).toEqual([
-      'Bamboo frame, San Carlos City',
-      'Rice-husk fiber block',
-      'Fiber in the block face',
+      'Slab pour, San Carlos City',
+      'Post clusters on piers, slab pour',
+      '',
+    ])
+    expect(biobuild?.gallery.map((item) => item.url)).toEqual([
+      '/media/biobuild-hero-v2.jpg',
+      '/media/biobuild-materials-v2.jpg',
+      '/media/biobuild-detail-v2.jpg',
     ])
     const text = JSON.stringify(biobuild)
     expect(text).not.toContain('Plate 01')
     expect(text).not.toContain('Visual direction')
+    expect(text).not.toContain('fire resistant')
+    expect(text).not.toContain('biobuild-card-loop')
   })
 })

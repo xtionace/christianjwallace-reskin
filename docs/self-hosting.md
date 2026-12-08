@@ -1,6 +1,6 @@
 # Self-hosting on the DreamHost VPS
 
-The public site is a Next.js app. Pages, projects, and site settings are the TypeScript in `src/content/portfolio.ts`. Pictures and the BioBuild case-study video are files in `public/media` and are served as static files. There is no CMS, no database, and no upload directory.
+The public site is a Next.js app. Pages, projects, and site settings are the TypeScript in `src/content/portfolio.ts`. BioBuild photos are files in `public/media` and are served as static files. There is no CMS, no database, and no upload directory.
 
 The process listens on `127.0.0.1:3001`. Nginx on the same machine is the public entry. Run it as the `portfolio` user from `/srv/christianjwallace/app`. This document does not change DNS.
 
@@ -44,8 +44,11 @@ From `/srv/christianjwallace/app`, as `portfolio`:
 ```bash
 pnpm install
 pnpm build
+rm -rf .next/cache/images
 pm2 restart christianjwallace
 ```
+
+Clear `.next/cache/images` after every build that changes files under `public/media`. Next's image optimizer caches by URL; a same-name swap can keep serving old WebP variants until that cache is gone.
 
 There is no migrate step. `pnpm start` is `next start`. It listens on `PORT` (3001 in `ecosystem.config.cjs`).
 

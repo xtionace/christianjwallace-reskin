@@ -17,10 +17,10 @@ export function projectChrome(status: WorkStatus): { statusLabel: string; mediaB
   return { statusLabel: 'Reserved', mediaBadge: '' }
 }
 
-/** Real build photos. Fiber and bamboo lead; the cement pours stay off the case study. */
-export const BIOBUILD_FRAME = '/media/biobuild-detail.jpg'
-export const BIOBUILD_FIBER_BLOCK = '/media/biobuild-fiber-block.jpg'
-export const BIOBUILD_FIBER_DETAIL = '/media/biobuild-fiber-block-detail.jpg'
+/** Real San Carlos City build photos (Dec 4 2026). -v2 names bust the Next image cache. */
+export const BIOBUILD_HERO = '/media/biobuild-hero-v2.jpg'
+export const BIOBUILD_MATERIALS = '/media/biobuild-materials-v2.jpg'
+export const BIOBUILD_DETAIL = '/media/biobuild-detail-v2.jpg'
 
 const emptyClosing: ProjectClosing = {
   eyebrow: '',
@@ -109,8 +109,9 @@ const biobuild: ProjectContent = {
     'Natural Building · Philippine-Made. A site for bamboo, ecocrete, and rice-husk block construction out of San Carlos City.',
   tags: ['Founder', 'Brand', 'Web design', 'Frontend'],
   href: '/work/biobuild',
-  imageUrl: BIOBUILD_FRAME,
-  imageAlt: 'Bamboo roof frame with beams joined at a post cluster in San Carlos City',
+  imageUrl: BIOBUILD_HERO,
+  imageAlt:
+    'Two workers finishing a poured concrete slab inside a raised bamboo frame in San Carlos City',
   liveUrl: 'https://biobuildsystems.com',
   liveLabel: 'biobuildsystems.com',
   ...projectChrome('filled'),
@@ -163,21 +164,21 @@ const biobuild: ProjectContent = {
   ],
   gallery: [
     {
-      url: BIOBUILD_FRAME,
-      alt: 'Bamboo roof frame with beams joined at a post cluster in San Carlos City',
-      caption: 'Bamboo frame, San Carlos City',
+      url: BIOBUILD_HERO,
+      alt: 'Two workers finishing a poured concrete slab inside a raised bamboo frame in San Carlos City',
+      caption: 'Slab pour, San Carlos City',
       placement: 'hero',
     },
     {
-      url: BIOBUILD_FIBER_BLOCK,
-      alt: 'A rice-husk fiber block with the plant fiber visible across the face',
-      caption: 'Rice-husk fiber block',
+      url: BIOBUILD_MATERIALS,
+      alt: 'Bamboo posts standing on concrete piers while the slab is poured around them',
+      caption: 'Post clusters on piers, slab pour',
       placement: 'problem',
     },
     {
-      url: BIOBUILD_FIBER_DETAIL,
-      alt: 'A rice-husk fiber block sitting on a wooden form, the husk fiber packed through the face',
-      caption: 'Fiber in the block face',
+      url: BIOBUILD_DETAIL,
+      alt: 'Bamboo roof frame with beams joined at a post cluster',
+      caption: '',
       placement: 'approach',
     },
   ],
