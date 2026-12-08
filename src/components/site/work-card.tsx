@@ -17,7 +17,7 @@ const shell: Record<WorkStatus, string> = {
   reserved: 'border border-dashed border-white/12 bg-background/60',
 }
 
-/** Filled case studies use the wide card. Everything else uses the grid card. */
+/** Case studies use the rail media ratio; everything else uses the grid card. */
 export function workCardLayout(item: ProjectContent): 'rail' | 'grid' {
   return item.status === 'filled' ? 'rail' : 'grid'
 }
@@ -77,7 +77,7 @@ export function WorkCard({
               fill
               sizes={
                 equalHeight || layout === 'rail'
-                  ? '(min-width: 1024px) 46vw, 86vw'
+                  ? '(min-width: 1024px) 32vw, 80vw'
                   : '(min-width: 1024px) 33vw, 100vw'
               }
               className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"

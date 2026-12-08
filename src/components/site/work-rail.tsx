@@ -123,10 +123,7 @@ export function WorkRail({ items, label }: { items: ProjectContent[]; label?: st
           <div
             key={item.index}
             data-rail-slide=""
-            className={cn(
-              'flex shrink-0 flex-col self-stretch',
-              index === 0 ? 'w-[86%] sm:w-[64%] lg:w-[46%]' : 'w-[80%] sm:w-[48%] lg:w-[32%]',
-            )}
+            className="flex w-[80%] shrink-0 flex-col self-stretch sm:w-[48%] lg:w-[32%]"
             aria-label={`Slide ${index + 1} of ${items.length}`}
           >
             <WorkCard item={item} layout={workCardLayout(item)} equalHeight />
