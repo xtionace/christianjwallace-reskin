@@ -15,6 +15,28 @@ describe('portfolio content', () => {
     ])
   })
 
+  it('frames AT&T as current work and BioBuild as a side project', () => {
+    const home = defaultPortfolio.pages.find((page) => page.slug === 'home')
+    const selected = home?.blocks.find((block) => block.key === 'selected')
+    const side = home?.blocks.find((block) => block.key === 'session-02')
+    const work = defaultPortfolio.pages.find((page) => page.slug === 'work')
+    const aboutNow = defaultPortfolio.pages
+      .find((page) => page.slug === 'about')
+      ?.blocks.find((block) => block.key === 'currently')
+    const att = defaultPortfolio.projects.find((project) => project.caseSlug === 'att')
+
+    expect(selected?.title).toBe('AT&T, plus')
+    expect(selected?.kicker).toBe('selected work.')
+    expect(selected?.body).toContain('Currently principal software engineer at AT&T')
+    expect(selected?.body).toContain('BioBuild is a side project')
+    expect(side?.label).toBe('SIDE PROJECT')
+    expect(work?.lede).toContain('BioBuild is a side project')
+    expect(aboutNow?.kicker).toBe('Side project: BioBuild Systems')
+    expect(aboutNow?.meta).toBe('AT&T · Sep 2023 — Present')
+    expect(att?.year).toBe('Sep 2023 — Present')
+    expect(att?.dates).toBe('Sep 2023 — Present')
+  })
+
   it('uses the San Carlos City BioBuild captions', () => {
     const biobuild = defaultPortfolio.projects.find((project) => project.caseSlug === 'biobuild')
     expect(biobuild?.gallery.map((item) => item.caption)).toEqual([
