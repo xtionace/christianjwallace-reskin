@@ -20,18 +20,20 @@ describe('portfolio content', () => {
     expect(biobuild?.gallery.map((item) => item.caption)).toEqual([
       'Slab pour, San Carlos City',
       'Post clusters on piers, slab pour',
-      '',
+      'Rice-husk fiber block under a direct flame.',
+      'Bamboo roof frame, San Carlos City',
     ])
     expect(biobuild?.gallery.map((item) => item.url)).toEqual([
       '/media/biobuild-hero-v2.jpg',
       '/media/biobuild-materials-v2.jpg',
+      '/media/biobuild-card-loop.mp4',
       '/media/biobuild-detail-v2.jpg',
     ])
     const text = JSON.stringify(biobuild)
     expect(text).not.toContain('Plate 01')
     expect(text).not.toContain('Visual direction')
     expect(text).not.toContain('fire resistant')
-    expect(text).not.toContain('biobuild-card-loop')
+    expect(text).toContain('biobuild-card-loop')
     expect(text).not.toContain('ecocrete')
     expect(text.toLowerCase()).not.toContain('hemp')
     expect(text.toLowerCase()).not.toContain('carbon')

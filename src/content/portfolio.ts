@@ -21,6 +21,8 @@ export function projectChrome(status: WorkStatus): { statusLabel: string; mediaB
 export const BIOBUILD_HERO = '/media/biobuild-hero-v2.jpg'
 export const BIOBUILD_MATERIALS = '/media/biobuild-materials-v2.jpg'
 export const BIOBUILD_DETAIL = '/media/biobuild-detail-v2.jpg'
+export const BIOBUILD_FIRE_LOOP = '/media/biobuild-card-loop.mp4'
+export const BIOBUILD_FIRE_POSTER = '/media/biobuild-video-poster.jpg'
 
 const emptyClosing: ProjectClosing = {
   eyebrow: '',
@@ -176,10 +178,16 @@ const biobuild: ProjectContent = {
       placement: 'problem',
     },
     {
+      url: BIOBUILD_FIRE_LOOP,
+      alt: 'A rice-husk fiber block under a direct torch flame',
+      caption: 'Rice-husk fiber block under a direct flame.',
+      placement: 'approach',
+    },
+    {
       url: BIOBUILD_DETAIL,
       alt: 'Bamboo roof frame with beams joined at a post cluster',
-      caption: '',
-      placement: 'approach',
+      caption: 'Bamboo roof frame, San Carlos City',
+      placement: 'result',
     },
   ],
   plates: [],

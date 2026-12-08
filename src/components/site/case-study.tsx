@@ -2,11 +2,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Check, ShieldCheck } from 'lucide-react'
 
+import { CardLoop } from '@/components/site/card-loop'
 import { CaseMeta } from '@/components/site/case-meta'
 import { ClosingCta } from '@/components/site/closing-cta'
 import { CtaLink } from '@/components/site/cta-link'
 import { Reveal } from '@/components/site/reveal'
 import { ScreenshotPlate } from '@/components/site/screenshot-plate'
+import { BIOBUILD_FIRE_LOOP, BIOBUILD_FIRE_POSTER } from '@/content/portfolio'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { GatedLoopDiagram, TokenThemeDiagram } from '@/components/site/card-visuals'
@@ -29,6 +31,7 @@ export function CaseStudy({
   const hero = galleryFor(project, 'hero')
   const problem = galleryFor(project, 'problem')
   const approach = galleryFor(project, 'approach')
+  const resultPhoto = galleryFor(project, 'result')
   const sections = project.sections.map((section) => ({
     id: section.anchor,
     label: section.eyebrow || section.title,
@@ -220,15 +223,32 @@ export function CaseStudy({
 
               {index === 1 && approach ? (
                 <Reveal delay={0.1} className="mt-10 grid gap-5 md:grid-cols-[1.2fr_1fr]">
-                  <figure className="relative min-h-64 overflow-hidden rounded-2xl border border-border">
-                    <Image
-                      src={approach.url}
-                      alt={approach.alt}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                    />
-                  </figure>
+                  {project.caseSlug === 'biobuild' ? (
+                    <figure className="overflow-hidden rounded-2xl border border-border">
+                      <div className="relative aspect-[16/10] bg-card">
+                        <CardLoop
+                          src={BIOBUILD_FIRE_LOOP}
+                          poster={BIOBUILD_FIRE_POSTER}
+                          alt={approach.alt}
+                        />
+                      </div>
+                      {approach.caption ? (
+                        <figcaption className="border-t border-border bg-card px-5 py-copy text-sm leading-relaxed text-muted-foreground">
+                          {approach.caption}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  ) : (
+                    <figure className="relative min-h-64 overflow-hidden rounded-2xl border border-border">
+                      <Image
+                        src={approach.url}
+                        alt={approach.alt}
+                        fill
+                        className="object-cover"
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                      />
+                    </figure>
+                  )}
                   <ul className="grid gap-3">
                     {project.highlights.map((highlight) => (
                       <li key={highlight.title} className="luminous rounded-2xl bg-card p-5">
@@ -254,6 +274,27 @@ export function CaseStudy({
                       </li>
                     ))}
                   </ul>
+                </Reveal>
+              ) : null}
+
+              {index === 2 && resultPhoto ? (
+                <Reveal delay={0.1} className="mt-10">
+                  <figure className="overflow-hidden rounded-2xl border border-border">
+                    <div className="relative aspect-[4/3]">
+                      <Image
+                        src={resultPhoto.url}
+                        alt={resultPhoto.alt}
+                        fill
+                        className="object-cover"
+                        sizes="(min-width: 1024px) 720px, 100vw"
+                      />
+                    </div>
+                    {resultPhoto.caption ? (
+                      <figcaption className="border-t border-border bg-card px-5 py-copy font-mono text-[11px] tracking-[0.18em] text-muted-foreground/70 uppercase">
+                        {resultPhoto.caption}
+                      </figcaption>
+                    ) : null}
+                  </figure>
                 </Reveal>
               ) : null}
 

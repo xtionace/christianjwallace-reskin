@@ -2,7 +2,7 @@ export type WorkStatus = 'filled' | 'summary' | 'card' | 'tbd' | 'reserved'
 export type ProjectKind = 'case' | 'corporate' | 'card' | 'reserved'
 export type Accent = 'moss' | 'crimson' | 'gold'
 export type PlateAspect = 'wide' | 'landscape' | 'portrait'
-export type GalleryPlacement = 'hero' | 'problem' | 'approach'
+export type GalleryPlacement = 'hero' | 'problem' | 'approach' | 'result'
 
 export type Block = {
   key: string
