@@ -26,7 +26,7 @@ export default async function ContactPage() {
   const projectTypes = blocksByPrefix(page, 'project-type-')
     .map((item) => item.title)
     .filter((title): title is string => Boolean(title))
-  const mailto = `mailto:${portfolio.settings.email}?subject=${encodeURIComponent('Hello from christianjwallace.com')}`
+  const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim()
 
   return (
     <>
@@ -73,26 +73,34 @@ export default async function ContactPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-7">
-                <CtaLink href={mailto} external className="w-full">
-                  {book?.meta ?? 'Request a time'}
-                </CtaLink>
-              </div>
+              {bookingUrl ? (
+                <div className="mt-7">
+                  <CtaLink href={bookingUrl} external className="w-full">
+                    {book?.meta ?? 'Request a time'}
+                  </CtaLink>
+                </div>
+              ) : (
+                <p className="mt-7 text-sm text-muted-foreground">
+                  <a
+                    href="#contact-form"
+                    className="rounded-sm text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  >
+                    To set up a call, mention it in your note and I&apos;ll send times.
+                  </a>
+                </p>
+              )}
             </div>
           </section>
 
           <Card className="luminous gap-0 rounded-3xl bg-card py-0 ring-0">
             <ul className="flex flex-col gap-4 p-7">
               <li className="flex min-w-0 flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${portfolio.settings.email}`}
-                  className="flex min-w-0 items-center gap-3 rounded-sm text-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                >
+                <span className="flex min-w-0 items-center gap-3 text-foreground">
                   <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span className="min-w-0 break-all [overflow-wrap:anywhere]">
+                  <span className="min-w-0 break-all select-all [overflow-wrap:anywhere]">
                     {portfolio.settings.email}
                   </span>
-                </a>
+                </span>
                 <CopyEmail email={portfolio.settings.email} />
               </li>
               <li>
@@ -124,8 +132,8 @@ export default async function ContactPage() {
           title={form?.title ?? 'Send a note'}
           description={form?.body ?? ''}
           note={note?.body ?? 'No phone needed. Email only.'}
-          successTitle={success?.title ?? 'Message saved.'}
-          successBody={success?.body ?? 'Thanks. I will reply personally from'}
+          successTitle={success?.title ?? 'Message sent.'}
+          successBody={success?.body ?? 'Thanks. I will reply from'}
           email={portfolio.settings.email}
         />
       </div>

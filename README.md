@@ -44,7 +44,7 @@ Public pages: Home, Work index, About, Contact, and case studies for BioBuild, A
 | `/work/att`      | AT&T case study                                           |
 | `/work/t-mobile` | T-Mobile case study                                       |
 | `/about`         | Lineage from the résumé, plus study notes                 |
-| `/contact`       | A short call (mailto) and a note that opens the email app |
+| `/contact`       | Booking link (optional) and a note that posts to `/api/contact` |
 
 Indexing follows `VERCEL_ENV`. A preview deployment (`VERCEL_ENV=preview`) sends `noindex`, disallows `/` in `/robots.txt`, hides the sitemap, and shows the “Private preview” badge. Production (`VERCEL_ENV=production`, which Vercel sets itself) allows crawling, publishes `/sitemap.xml`, and hides that badge. Leave the switch in place. The launch plan is `docs/production-plan.md`.
 
@@ -61,11 +61,19 @@ The copy comes from the E scrape plus the résumé and BioBuild facts. It does n
 
 ## Contact
 
-The contact form does not store messages and does not send mail. Submit validates the fields, then opens the visitor's email app with a draft to `contact@christianjwallace.com`. The “Request a time” button is a mailto link as well. There is no paid mail service.
+The contact form posts to `/api/contact`. The route validates the fields, rate-limits by IP, logs the message, and forwards it to `CONTACT_WEBHOOK_URL` with `CONTACT_WEBHOOK_KEY` when those are set. Until Tank sets both, `/api/contact` returns 503 and the form shows an error (the payload is still logged). “Request a time” uses `NEXT_PUBLIC_BOOKING_URL` (Google Calendar booking); if unset, the book card links into the message form instead. The email row is plain text plus Copy — no `mailto:` on the contact page.
 
 ## Environment
 
 Nothing is required to build or run. `PORT` is optional (`next start` reads it; the VPS uses `3001`). Leave `VERCEL_ENV` unset when the site should be indexed. `VERCEL_ENV` is set by Vercel. Do not add it yourself.
+
+Optional contact env (see `.env.example`):
+
+| Variable                   | Where        | Purpose                                      |
+| -------------------------- | ------------ | -------------------------------------------- |
+| `CONTACT_WEBHOOK_URL`      | Server only  | Webhook that receives contact JSON           |
+| `CONTACT_WEBHOOK_KEY`      | Server only  | Bearer token for that webhook (never public) |
+| `NEXT_PUBLIC_BOOKING_URL`  | Public       | Google Calendar booking link                 |
 
 Removed with the CMS. Do not set these:
 
@@ -99,7 +107,7 @@ Preview responses send `noindex, nofollow` when `VERCEL_ENV` is `preview` (robot
 - There are no reserved slots. Tru-Line is not listed.
 - BioBuild images are real construction photos from the San Carlos City build, stored in `public/media` under `-v2` names so the Next image cache cannot keep old AI plates.
 - No public phone number.
-- The contact form opens a mailto draft. It does not store the message and it does not send mail.
+- The contact form posts to `/api/contact` and does not open a mail client.
 - Earlier résumé roles and education are on About as lineage, not as case studies.
 - Search indexing is off only while `VERCEL_ENV=preview`. Self-hosting is `docs/self-hosting.md`. `docs/production-plan.md` keeps the earlier hosting notes.
 

@@ -4,7 +4,7 @@ The public site is a Next.js app. Pages, projects, and site settings are the Typ
 
 The process listens on `127.0.0.1:3001`. Nginx on the same machine is the public entry. Run it as the `portfolio` user from `/srv/christianjwallace/app`. This document does not change DNS.
 
-The contact form does not store messages. Submit opens the visitor's email app with a draft to `contact@christianjwallace.com`. Nothing is emailed from the server.
+The contact form posts to `/api/contact` on this Node process. Set `CONTACT_WEBHOOK_URL` and `CONTACT_WEBHOOK_KEY` in `.env` so Tank’s webhook receives messages. Until both are set, the route logs the message and returns 503 so the form shows an error. Optional `NEXT_PUBLIC_BOOKING_URL` shows the “Request a time” button; if unset, the book card links to the message form.
 
 ## Layout
 
@@ -19,10 +19,13 @@ MongoDB is no longer used. Stop and disable that service when you are ready. Do 
 
 ## Environment
 
-| Name         | Required       | Purpose                                                                                           |
-| ------------ | -------------- | ------------------------------------------------------------------------------------------------- |
-| `PORT`       | Yes on the VPS | `3001`. `next start` reads it. PM2 sets it.                                                       |
-| `VERCEL_ENV` | No             | Leave unset. `preview` would noindex the site. Vercel sets this itself. Do not add it on the VPS. |
+| Name                      | Required       | Purpose                                                                                           |
+| ------------------------- | -------------- | ------------------------------------------------------------------------------------------------- |
+| `PORT`                    | Yes on the VPS | `3001`. `next start` reads it. PM2 sets it.                                                       |
+| `VERCEL_ENV`              | No             | Leave unset. `preview` would noindex the site. Vercel sets this itself. Do not add it on the VPS. |
+| `CONTACT_WEBHOOK_URL`     | For delivery   | Webhook URL for contact JSON. Server only.                                                        |
+| `CONTACT_WEBHOOK_KEY`     | For delivery   | Bearer token for that webhook. Server only — never `NEXT_PUBLIC_`.                                |
+| `NEXT_PUBLIC_BOOKING_URL` | No             | Google Calendar booking page. If unset, book card links to the message form.                      |
 
 These are no longer read. Remove them from `.env` and from the process environment:
 

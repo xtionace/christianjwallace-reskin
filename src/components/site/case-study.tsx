@@ -52,14 +52,7 @@ export function CaseStudy({
               {project.kind === 'case' ? `Case ${project.index}` : `Summary ${project.index}`}
             </span>
             <span className="h-px w-8 bg-white/20" aria-hidden="true" />
-            {project.kind === 'case' && project.liveUrl ? (
-              <Badge
-                variant="moss"
-                className="h-auto px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] uppercase"
-              >
-                <span className="size-1.5 rounded-full bg-moss" aria-hidden="true" /> Live
-              </Badge>
-            ) : project.kind === 'case' ? (
+            {project.kind === 'case' ? (
               <Badge
                 variant="gold"
                 className="h-auto px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] uppercase"

@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 import { isPreviewDeployment } from '@/lib/preview'
 
-const paths = ['/', '/work', '/work/biobuild', '/work/att', '/work/t-mobile', '/about', '/contact']
+const paths = ['/', '/work', '/work/att', '/work/t-mobile', '/work/biobuild', '/about', '/contact']
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (isPreviewDeployment()) return []

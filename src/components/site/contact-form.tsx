@@ -16,8 +16,12 @@ import {
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { COMPANY_MAX_LENGTH } from '@/lib/contact-constants'
 
-type FieldErrors = { name?: string; email?: string; message?: string }
+type FieldErrors = { name?: string; email?: string; company?: string; message?: string }
+
+const DELIVERY_ERROR =
+  "That didn't go through. Please copy my email above and write to me directly."
 
 type ContactFormProps = {
   projectTypes: string[]
@@ -41,18 +45,24 @@ export function ContactForm({
   const [errors, setErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<string>()
   const [sent, setSent] = useState(false)
+  const [pending, setPending] = useState(false)
   const [type, setType] = useState(projectTypes[0] ?? 'Saying hello')
+  const [startedAt, setStartedAt] = useState(() => Date.now())
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const data = new FormData(form)
     const name = String(data.get('name') ?? '').trim()
     const from = String(data.get('email') ?? '').trim()
+    const company = String(data.get('company') ?? '').trim()
     const message = String(data.get('message') ?? '').trim()
+    const website = String(data.get('website') ?? '').trim()
     const nextErrors: FieldErrors = {}
 
     if (!name) nextErrors.name = 'Please add your name.'
     if (!/^\S+@\S+\.\S+$/.test(from)) nextErrors.email = 'Please enter a valid email.'
+    if (company.length > COMPANY_MAX_LENGTH) nextErrors.company = 'Company name is too long.'
     if (!message) nextErrors.message = 'Please add a message.'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
@@ -61,15 +71,49 @@ export function ContactForm({
       return
     }
 
-    const subject = `Hello from christianjwallace.com (${type})`
-    const body = `${message}\n\n— ${name}\n${from}`
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setPending(true)
     setFormError(undefined)
-    setSent(true)
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email: from,
+          company,
+          message: `${type}\n\n${message}`,
+          website,
+          startedAt,
+        }),
+      })
+      const result = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null
+
+      if (!response.ok || !result?.ok) {
+        setSent(false)
+        setFormError(result?.error || DELIVERY_ERROR)
+        return
+      }
+
+      setSent(true)
+      form.reset()
+      setStartedAt(Date.now())
+    } catch {
+      setSent(false)
+      setFormError(DELIVERY_ERROR)
+    } finally {
+      setPending(false)
+    }
   }
 
   return (
-    <section aria-labelledby="form-title" className="luminous rounded-3xl bg-card p-7 md:p-9">
+    <section
+      id="contact-form"
+      aria-labelledby="form-title"
+      className="luminous scroll-mt-24 rounded-3xl bg-card p-7 md:p-9"
+    >
       <h2 id="form-title" className="font-display text-2xl font-semibold text-foreground">
         {title}
       </h2>
@@ -89,7 +133,7 @@ export function ContactForm({
           </Button>
         </Alert>
       ) : (
-        <form noValidate className="mt-8" onSubmit={onSubmit}>
+        <form noValidate className="relative mt-8" onSubmit={onSubmit}>
           <FieldGroup>
             {formError ? (
               <Alert variant="destructive">
@@ -124,6 +168,24 @@ export function ContactForm({
                 />
                 <FieldError>{errors.email}</FieldError>
               </Field>
+            </div>
+            <Field data-invalid={Boolean(errors.company) || undefined}>
+              <FieldLabel htmlFor="company">Company (optional)</FieldLabel>
+              <Input
+                id="company"
+                name="company"
+                autoComplete="organization"
+                maxLength={COMPANY_MAX_LENGTH}
+                aria-invalid={Boolean(errors.company)}
+                placeholder="Company or team"
+                className="h-11"
+              />
+              <FieldError>{errors.company}</FieldError>
+            </Field>
+            {/* Honeypot — hidden from people, filled by some bots. */}
+            <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             <FieldSet>
               <FieldLegend variant="label">Topic</FieldLegend>
@@ -163,8 +225,8 @@ export function ContactForm({
             </Field>
             <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
               <p className="text-xs text-muted-foreground/70">{note}</p>
-              <Button type="submit" size="cta">
-                Send message
+              <Button type="submit" size="cta" disabled={pending}>
+                {pending ? 'Sending…' : 'Send message'}
               </Button>
             </div>
           </FieldGroup>
