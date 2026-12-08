@@ -147,7 +147,7 @@ export function WorkCard({
 
   const cardCopy = (
     <>
-      <CardHeader className="relative z-20 bg-card px-5 pt-5 md:px-6">
+      <CardHeader className="relative z-20 rounded-none bg-card px-5 pt-5 md:px-6">
         <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] uppercase">
           <span
             className={
@@ -203,7 +203,7 @@ export function WorkCard({
       </CardContent>
       <CardFooter
         className={cn(
-          'relative z-20 items-end justify-between gap-3 px-5 pt-copy pb-copy md:px-6 md:pb-section',
+          'relative z-20 items-end justify-between gap-3 rounded-none border-0 bg-transparent px-5 pt-copy pb-copy md:px-6 md:pb-section',
           (layout === 'grid' || equalHeight) && 'mt-auto',
         )}
       >
@@ -236,6 +236,24 @@ export function WorkCard({
     </>
   )
 
+  const accentBar =
+    item.status === 'filled' && !goldCase ? (
+      <span
+        className="pointer-events-none absolute inset-y-0 left-0 z-40 w-[3px] bg-moss"
+        aria-hidden="true"
+      />
+    ) : goldCase || item.status === 'summary' || item.status === 'card' ? (
+      <span
+        className="pointer-events-none absolute inset-y-0 left-0 z-40 w-[3px] bg-primary"
+        aria-hidden="true"
+      />
+    ) : item.status === 'tbd' ? (
+      <span
+        className="pointer-events-none absolute inset-y-0 left-0 z-40 w-[3px] origin-top scale-y-0 bg-crimson transition-transform duration-500 group-hover:scale-y-100 motion-reduce:transition-none"
+        aria-hidden="true"
+      />
+    ) : null
+
   const body = (
     <Card
       className={cn(
@@ -245,18 +263,6 @@ export function WorkCard({
         goldCase && 'luminous border-primary/30',
       )}
     >
-      {item.status === 'filled' && !goldCase ? (
-        <span className="pointer-events-none absolute inset-y-0 left-0 z-30 w-[3px] bg-moss" aria-hidden="true" />
-      ) : null}
-      {goldCase || item.status === 'summary' || item.status === 'card' ? (
-        <span className="pointer-events-none absolute inset-y-0 left-0 z-30 w-[3px] bg-primary" aria-hidden="true" />
-      ) : null}
-      {item.status === 'tbd' ? (
-        <span
-          className="pointer-events-none absolute inset-y-0 left-0 z-30 w-[3px] origin-top scale-y-0 bg-crimson transition-transform duration-500 group-hover:scale-y-100 motion-reduce:transition-none"
-          aria-hidden="true"
-        />
-      ) : null}
       {item.status !== 'reserved' ? (
         <span
           className={cn(
@@ -278,6 +284,9 @@ export function WorkCard({
       ) : (
         cardCopy
       )}
+
+      {/* Paint last so the accent clears header bg-card; card overflow + rounded-2xl clip the ends. */}
+      {accentBar}
     </Card>
   )
 
