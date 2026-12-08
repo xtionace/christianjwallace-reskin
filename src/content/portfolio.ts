@@ -638,8 +638,8 @@ const contact: PageDoc = {
     { key: 'form-note', body: 'No phone needed. Email only.' },
     {
       key: 'form-success',
-      title: 'Email draft ready.',
-      body: 'Your email app should open with this note. If it does not, write to',
+      title: 'Message sent.',
+      body: 'Thanks. I will reply from',
     },
   ],
 }
