@@ -102,11 +102,13 @@ export function HomeHero({ page }: { page: PageDoc | undefined }) {
             </div>
             <dl className="divide-y divide-border">
               {session.map((row) => (
-                <div key={row.key} className="flex items-center justify-between gap-4 py-3">
-                  <dt className="font-mono text-[11px] tracking-[0.18em] text-primary/80">
+                <div key={row.key} className="flex items-baseline justify-between gap-3 py-3">
+                  <dt className="shrink-0 font-mono text-[11px] tracking-[0.18em] text-primary/80">
                     {row.label}
                   </dt>
-                  <dd className="text-right text-sm text-foreground">{row.title}</dd>
+                  <dd className="min-w-0 flex-1 text-right text-sm leading-snug text-balance text-foreground">
+                    {row.title}
+                  </dd>
                 </div>
               ))}
             </dl>

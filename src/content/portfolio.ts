@@ -392,7 +392,7 @@ const home: PageDoc = {
     { key: 'hero-status', title: 'Lynnwood, Washington' },
     { key: 'log-heading', label: 'Now' },
     { key: 'scroll-cue', label: 'Selected work' },
-    { key: 'session-01', label: 'NOW', title: 'Principal SWE, AT&T' },
+    { key: 'session-01', label: 'NOW', title: 'Principal Software Engineer, AT&T' },
     { key: 'session-02', label: 'SIDE PROJECT', title: 'BioBuild Systems' },
     { key: 'session-03', label: 'BASED', title: 'Lynnwood / Seattle' },
     { key: 'session-04', label: 'FOCUS', title: 'Web design · Frontend' },
