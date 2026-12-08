@@ -8,7 +8,7 @@ import type {
 
 /** Visible card chrome on the homepage rail and work index. Stored on each project. */
 export function projectChrome(status: WorkStatus): { statusLabel: string; mediaBadge: string } {
-  if (status === 'filled') return { statusLabel: 'Case study', mediaBadge: 'Live' }
+  if (status === 'filled') return { statusLabel: 'Case study', mediaBadge: '' }
   if (status === 'summary') return { statusLabel: 'Résumé summary', mediaBadge: '' }
   if (status === 'card') return { statusLabel: 'Role', mediaBadge: '' }
   if (status === 'tbd') {
