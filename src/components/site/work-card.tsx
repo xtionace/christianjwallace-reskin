@@ -50,8 +50,8 @@ export function WorkCard({
       style={equalHeight ? { minHeight: 'var(--rail-media, auto)' } : undefined}
       className={cn(
         'relative w-full',
-        // Overlap the next block by 1px so hover scale cannot open a hairline seam.
-        item.status === 'filled' && item.imageUrl && '-mb-px',
+        // Overlap the copy block so hover zoom cannot open a hairline seam.
+        item.status === 'filled' && item.imageUrl && '-mb-1',
         equalHeight && 'flex h-auto flex-col justify-center overflow-hidden bg-card',
         !equalHeight && layout === 'rail' && 'flex grow flex-col justify-center',
         !equalHeight && lockAspect && 'overflow-hidden',
@@ -70,7 +70,7 @@ export function WorkCard({
               )}
             />
           ) : null}
-          <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute inset-0 -bottom-1 overflow-hidden">
             <Image
               src={item.imageUrl}
               alt={item.imageAlt || item.title}
@@ -85,7 +85,7 @@ export function WorkCard({
             />
           </div>
           <div
-            className="pointer-events-none absolute inset-0 -bottom-px bg-[linear-gradient(180deg,transparent_40%,var(--card))]"
+            className="pointer-events-none absolute inset-0 -bottom-1 bg-[linear-gradient(180deg,transparent_35%,var(--card)_78%,var(--card))]"
             aria-hidden="true"
           />
           {item.mediaBadge ? (
@@ -147,7 +147,7 @@ export function WorkCard({
 
   const cardCopy = (
     <>
-      <CardHeader className="relative z-20 px-5 pt-5 md:px-6">
+      <CardHeader className="relative z-20 bg-card px-5 pt-5 md:px-6">
         <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] uppercase">
           <span
             className={
