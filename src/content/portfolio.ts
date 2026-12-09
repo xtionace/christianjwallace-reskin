@@ -30,12 +30,22 @@ export const BIOBUILD_V3_01 = withBasePath('/media/biobuild-v3-01-block-closeup-
 export const BIOBUILD_V3_02 = withBasePath('/media/biobuild-v3-02-block-texture-crew-holding.jpg')
 export const BIOBUILD_V3_03 = withBasePath('/media/biobuild-v3-03-curved-hollow-blocks-row.jpg')
 export const BIOBUILD_V3_04 = withBasePath('/media/biobuild-v3-04-crew-lifting-curved-block.jpg')
-export const BIOBUILD_V3_05 = withBasePath('/media/biobuild-v3-05-crew-holding-curved-block-side.jpg')
-export const BIOBUILD_V3_06 = withBasePath('/media/biobuild-v3-06-circular-wall-blocks-cylinders.jpg')
-export const BIOBUILD_V3_07 = withBasePath('/media/biobuild-v3-07-curved-hollow-block-video-still.jpg')
-export const BIOBUILD_V3_08 = withBasePath('/media/biobuild-v3-08-crew-setting-cylinder-on-wall.jpg')
+export const BIOBUILD_V3_05 = withBasePath(
+  '/media/biobuild-v3-05-crew-holding-curved-block-side.jpg',
+)
+export const BIOBUILD_V3_06 = withBasePath(
+  '/media/biobuild-v3-06-circular-wall-blocks-cylinders.jpg',
+)
+export const BIOBUILD_V3_07 = withBasePath(
+  '/media/biobuild-v3-07-curved-hollow-block-video-still.jpg',
+)
+export const BIOBUILD_V3_08 = withBasePath(
+  '/media/biobuild-v3-08-crew-setting-cylinder-on-wall.jpg',
+)
 export const BIOBUILD_V3_09 = withBasePath('/media/biobuild-v3-09-plastered-round-wall-bamboo.jpg')
-export const BIOBUILD_V3_10 = withBasePath('/media/biobuild-v3-10-block-wall-courses-video-still.jpg')
+export const BIOBUILD_V3_10 = withBasePath(
+  '/media/biobuild-v3-10-block-wall-courses-video-still.jpg',
+)
 export const BIOBUILD_V3_11 = withBasePath('/media/biobuild-v3-11-torch-on-block-close.jpg')
 export const BIOBUILD_V3_12 = withBasePath('/media/biobuild-v3-12-torch-on-stacked-blocks.jpg')
 export const BIOBUILD_V3_13 = withBasePath('/media/biobuild-v3-13-torch-on-curved-block-wide.jpg')
@@ -183,42 +193,28 @@ const biobuild: ProjectContent = {
   ],
   gallery: [
     {
-      url: BIOBUILD_HERO,
-      alt: 'Two workers finishing a poured concrete slab inside a raised bamboo frame in San Carlos City',
-      caption: 'Slab pour, San Carlos City',
-      placement: 'hero',
-    },
-    {
       url: BIOBUILD_V3_04,
-      alt: 'Crew member lifting a curved block with two round plugs on top, with a steel mold and wheelbarrow nearby',
-      caption: 'Crew lifting a curved block',
+      alt: 'Crew member lifting a curved rice-husk fiber block with two round plugs on top, with a steel mold and wheelbarrow nearby',
+      caption: 'Made by hand in San Carlos City: a fresh curved block off the mold',
       placement: 'problem',
     },
     {
       url: BIOBUILD_FIRE_LOOP,
       alt: 'A rice-husk fiber block under a direct torch flame',
-      caption: 'Rice-husk fiber block under a direct flame.',
+      caption: 'Fire test: a rice-husk fiber block under a direct torch flame.',
       placement: 'approach',
-    },
-    {
-      url: BIOBUILD_DETAIL,
-      alt: 'Bamboo roof frame with beams joined at a post cluster',
-      caption: 'Bamboo roof frame, San Carlos City',
-      placement: 'result',
     },
     {
       url: BIOBUILD_V3_06,
       alt: 'Circular wall of tan and grey blocks with small cylinders along the top course under a blue tarp',
-      caption: 'Circular wall under a tarp',
+      caption: 'Going up: a round wall laid in fiber blocks',
       placement: 'result',
-      fit: 'support',
     },
     {
       url: BIOBUILD_V3_09,
       alt: 'Round building with a white plastered wall and blue and brown roof, bamboo poles beside it among trees',
-      caption: 'Plastered round wall with bamboo',
+      caption: 'Finished: the same round building, plastered and roofed',
       placement: 'result',
-      fit: 'support',
     },
   ],
   plates: [],

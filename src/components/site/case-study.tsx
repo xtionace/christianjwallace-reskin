@@ -12,12 +12,7 @@ import { BIOBUILD_FIRE_LOOP, BIOBUILD_FIRE_POSTER } from '@/content/portfolio'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { GatedLoopDiagram, TokenThemeDiagram } from '@/components/site/card-visuals'
-import {
-  paragraphs,
-  type GalleryFit,
-  type Portfolio,
-  type ProjectContent,
-} from '@/content/types'
+import { paragraphs, type GalleryFit, type Portfolio, type ProjectContent } from '@/content/types'
 
 function galleryItems(
   project: ProjectContent,
@@ -38,11 +33,7 @@ function galleryFor(
   return galleryItems(project, placement, 'lead')[0]
 }
 
-function GallerySupportGrid({
-  items,
-}: {
-  items: ProjectContent['gallery']
-}) {
+function GallerySupportGrid({ items }: { items: ProjectContent['gallery'] }) {
   if (items.length === 0) return null
   return (
     <ul className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -71,11 +62,7 @@ function GallerySupportGrid({
   )
 }
 
-function GalleryThumbRow({
-  items,
-}: {
-  items: ProjectContent['gallery']
-}) {
+function GalleryThumbRow({ items }: { items: ProjectContent['gallery'] }) {
   if (items.length === 0) return null
   return (
     <ul className="mt-5 flex flex-wrap gap-3">
@@ -118,6 +105,7 @@ export function CaseStudy({
   const approach = galleryFor(project, 'approach')
   const approachThumbs = galleryItems(project, 'approach', 'thumb')
   const resultPhoto = galleryFor(project, 'result')
+  const resultLeads = galleryItems(project, 'result', 'lead')
   const resultSupport = galleryItems(project, 'result', 'support')
   const resultThumbs = galleryItems(project, 'result', 'thumb')
   const sections = project.sections.map((section) => ({
@@ -365,7 +353,42 @@ export function CaseStudy({
                 </Reveal>
               ) : null}
 
-              {index === 2 && resultPhoto ? (
+              {index === 2 && resultLeads.length === 2 ? (
+                <Reveal delay={0.1} className="mt-10">
+                  <div className="grid items-start gap-5 md:grid-cols-[9fr_16fr]">
+                    {resultLeads.map((item, itemIndex) => (
+                      <figure
+                        key={item.url}
+                        className="overflow-hidden rounded-2xl border border-border"
+                      >
+                        <div
+                          className={
+                            itemIndex === 0 ? 'relative aspect-[3/4]' : 'relative aspect-[4/3]'
+                          }
+                        >
+                          <Image
+                            src={item.url}
+                            alt={item.alt}
+                            fill
+                            loading="lazy"
+                            className="object-cover"
+                            sizes={
+                              itemIndex === 0
+                                ? '(min-width: 1024px) 260px, (min-width: 768px) 36vw, 100vw'
+                                : '(min-width: 1024px) 460px, (min-width: 768px) 64vw, 100vw'
+                            }
+                          />
+                        </div>
+                        {item.caption ? (
+                          <figcaption className="border-t border-border bg-card px-4 py-3 font-mono text-[11px] tracking-[0.16em] text-muted-foreground/70 uppercase">
+                            {item.caption}
+                          </figcaption>
+                        ) : null}
+                      </figure>
+                    ))}
+                  </div>
+                </Reveal>
+              ) : index === 2 && resultPhoto ? (
                 <Reveal delay={0.1} className="mt-10">
                   <figure className="overflow-hidden rounded-2xl border border-border">
                     <div className="relative aspect-[4/3]">
