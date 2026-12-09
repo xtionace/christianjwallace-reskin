@@ -74,8 +74,8 @@ describe('portfolio content', () => {
     )
     const thumbs = biobuild?.gallery.filter((item) => item.fit === 'thumb') ?? []
 
-    expect(problemLead?.url).toBe('/media/biobuild-v3-14-block-set-in-bamboo-frame.jpg')
-    expect(problemLead?.caption).toBe('Block set in a bamboo frame')
+    expect(problemLead?.url).toBe('/media/biobuild-v3-04-crew-lifting-curved-block.jpg')
+    expect(problemLead?.caption).toBe('Crew lifting a curved block')
     expect(problemLead?.caption.toLowerCase()).not.toContain('slab')
     expect(approachLead?.url).toBe('/media/biobuild-card-loop.mp4')
     expect(biobuild?.gallery.some((item) => item.url === '/media/biobuild-hero-v2.jpg')).toBe(true)
@@ -85,13 +85,12 @@ describe('portfolio content', () => {
     expect(biobuild?.gallery.some((item) => item.url.includes('biobuild-materials-v2'))).toBe(
       false,
     )
-    expect(thumbs.map((item) => item.url)).toEqual([
-      '/media/biobuild-v3-07-curved-hollow-block-video-still.jpg',
-      '/media/biobuild-v3-11-torch-on-block-close.jpg',
-      '/media/biobuild-v3-12-torch-on-stacked-blocks.jpg',
-      '/media/biobuild-v3-13-torch-on-curved-block-wide.jpg',
-      '/media/biobuild-v3-08-crew-setting-cylinder-on-wall.jpg',
-      '/media/biobuild-v3-10-block-wall-courses-video-still.jpg',
+    expect(thumbs).toEqual([])
+    const v3 = biobuild?.gallery.filter((item) => item.url.includes('biobuild-v3-')) ?? []
+    expect(v3.map((item) => item.url)).toEqual([
+      '/media/biobuild-v3-04-crew-lifting-curved-block.jpg',
+      '/media/biobuild-v3-06-circular-wall-blocks-cylinders.jpg',
+      '/media/biobuild-v3-09-plastered-round-wall-bamboo.jpg',
     ])
 
     const text = JSON.stringify(biobuild)
