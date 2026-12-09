@@ -19,10 +19,25 @@ export function projectChrome(status: WorkStatus): { statusLabel: string; mediaB
 
 /** Real San Carlos City build photos (Dec 4 2026). -v2 names bust the Next image cache. */
 export const BIOBUILD_HERO = '/media/biobuild-hero-v2.jpg'
-export const BIOBUILD_MATERIALS = '/media/biobuild-materials-v2.jpg'
 export const BIOBUILD_DETAIL = '/media/biobuild-detail-v2.jpg'
 export const BIOBUILD_FIRE_LOOP = '/media/biobuild-card-loop.mp4'
 export const BIOBUILD_FIRE_POSTER = '/media/biobuild-video-poster.jpg'
+
+/** Approved v3 set (Dec 8 2026). -v3 names keep the image cache off older variants. */
+export const BIOBUILD_V3_01 = '/media/biobuild-v3-01-block-closeup-two-holes.jpg'
+export const BIOBUILD_V3_02 = '/media/biobuild-v3-02-block-texture-crew-holding.jpg'
+export const BIOBUILD_V3_03 = '/media/biobuild-v3-03-curved-hollow-blocks-row.jpg'
+export const BIOBUILD_V3_04 = '/media/biobuild-v3-04-crew-lifting-curved-block.jpg'
+export const BIOBUILD_V3_05 = '/media/biobuild-v3-05-crew-holding-curved-block-side.jpg'
+export const BIOBUILD_V3_06 = '/media/biobuild-v3-06-circular-wall-blocks-cylinders.jpg'
+export const BIOBUILD_V3_07 = '/media/biobuild-v3-07-curved-hollow-block-video-still.jpg'
+export const BIOBUILD_V3_08 = '/media/biobuild-v3-08-crew-setting-cylinder-on-wall.jpg'
+export const BIOBUILD_V3_09 = '/media/biobuild-v3-09-plastered-round-wall-bamboo.jpg'
+export const BIOBUILD_V3_10 = '/media/biobuild-v3-10-block-wall-courses-video-still.jpg'
+export const BIOBUILD_V3_11 = '/media/biobuild-v3-11-torch-on-block-close.jpg'
+export const BIOBUILD_V3_12 = '/media/biobuild-v3-12-torch-on-stacked-blocks.jpg'
+export const BIOBUILD_V3_13 = '/media/biobuild-v3-13-torch-on-curved-block-wide.jpg'
+export const BIOBUILD_V3_14 = '/media/biobuild-v3-14-block-set-in-bamboo-frame.jpg'
 
 const emptyClosing: ProjectClosing = {
   eyebrow: '',
@@ -172,10 +187,52 @@ const biobuild: ProjectContent = {
       placement: 'hero',
     },
     {
-      url: BIOBUILD_MATERIALS,
-      alt: 'Bamboo posts standing on concrete piers while the slab is poured around them',
-      caption: 'Post clusters on piers, slab pour',
+      url: BIOBUILD_V3_14,
+      alt: 'A grey speckled block set at ground level inside a bamboo post frame with steel cross-bracing on a grassy slope',
+      caption: 'Block set in a bamboo frame',
       placement: 'problem',
+    },
+    {
+      url: BIOBUILD_V3_01,
+      alt: 'Close-up of a grey block with a coarse surface and two round holes on a wooden board',
+      caption: 'Block close-up, two holes',
+      placement: 'problem',
+      fit: 'support',
+    },
+    {
+      url: BIOBUILD_V3_02,
+      alt: 'Crew member holding a large rectangular block with light and dark fibrous strands on its face',
+      caption: 'Block texture, held by crew',
+      placement: 'problem',
+      fit: 'support',
+    },
+    {
+      url: BIOBUILD_V3_03,
+      alt: 'Four curved blocks with round holes laid end to end on the ground',
+      caption: 'Curved hollow blocks in a row',
+      placement: 'problem',
+      fit: 'support',
+    },
+    {
+      url: BIOBUILD_V3_04,
+      alt: 'Crew member lifting a curved block with two round plugs on top, with a steel mold and wheelbarrow nearby',
+      caption: 'Crew lifting a curved block',
+      placement: 'problem',
+      fit: 'support',
+    },
+    {
+      url: BIOBUILD_V3_05,
+      alt: 'Side view of a crew member holding a curved block outdoors',
+      caption: 'Crew holding a curved block',
+      placement: 'problem',
+      fit: 'support',
+    },
+    {
+      url: BIOBUILD_V3_07,
+      alt: 'Video still of a curved block with two round holes stacked on another block',
+      caption: 'Curved block, video still',
+      placement: 'problem',
+      fit: 'thumb',
     },
     {
       url: BIOBUILD_FIRE_LOOP,
@@ -184,10 +241,59 @@ const biobuild: ProjectContent = {
       placement: 'approach',
     },
     {
+      url: BIOBUILD_V3_11,
+      alt: 'Video still of a torch flame on the face of a curved block',
+      caption: 'Torch on a block',
+      placement: 'approach',
+      fit: 'thumb',
+    },
+    {
+      url: BIOBUILD_V3_12,
+      alt: 'Video still of a torch flame on stacked curved blocks with a darkened patch on the surface',
+      caption: 'Torch on stacked blocks',
+      placement: 'approach',
+      fit: 'thumb',
+    },
+    {
+      url: BIOBUILD_V3_13,
+      alt: 'Wider video still of a torch held to a curved block',
+      caption: 'Torch on a curved block',
+      placement: 'approach',
+      fit: 'thumb',
+    },
+    {
       url: BIOBUILD_DETAIL,
       alt: 'Bamboo roof frame with beams joined at a post cluster',
       caption: 'Bamboo roof frame, San Carlos City',
       placement: 'result',
+    },
+    {
+      url: BIOBUILD_V3_06,
+      alt: 'Circular wall of tan and grey blocks with small cylinders along the top course under a blue tarp',
+      caption: 'Circular wall under a tarp',
+      placement: 'result',
+      fit: 'support',
+    },
+    {
+      url: BIOBUILD_V3_09,
+      alt: 'Round building with a white plastered wall and blue and brown roof, bamboo poles beside it among trees',
+      caption: 'Plastered round wall with bamboo',
+      placement: 'result',
+      fit: 'support',
+    },
+    {
+      url: BIOBUILD_V3_08,
+      alt: 'Video still of two crew members setting a round cylinder on a block wall course',
+      caption: 'Setting a cylinder on a wall',
+      placement: 'result',
+      fit: 'thumb',
+    },
+    {
+      url: BIOBUILD_V3_10,
+      alt: 'Video still of a curved wall of stacked block courses with grey joints',
+      caption: 'Block wall courses',
+      placement: 'result',
+      fit: 'thumb',
     },
   ],
   plates: [],
