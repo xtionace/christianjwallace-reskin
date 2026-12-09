@@ -66,18 +66,34 @@ describe('portfolio content', () => {
 
   it('uses the San Carlos City BioBuild captions', () => {
     const biobuild = defaultPortfolio.projects.find((project) => project.caseSlug === 'biobuild')
-    expect(biobuild?.gallery.map((item) => item.caption)).toEqual([
-      'Slab pour, San Carlos City',
-      'Post clusters on piers, slab pour',
-      'Rice-husk fiber block under a direct flame.',
-      'Bamboo roof frame, San Carlos City',
+    const problemLead = biobuild?.gallery.find(
+      (item) => item.placement === 'problem' && (item.fit ?? 'lead') === 'lead',
+    )
+    const approachLead = biobuild?.gallery.find(
+      (item) => item.placement === 'approach' && (item.fit ?? 'lead') === 'lead',
+    )
+    const thumbs = biobuild?.gallery.filter((item) => item.fit === 'thumb') ?? []
+
+    expect(problemLead?.url).toBe('/media/biobuild-v3-14-block-set-in-bamboo-frame.jpg')
+    expect(problemLead?.caption).toBe('Block set in a bamboo frame')
+    expect(problemLead?.caption.toLowerCase()).not.toContain('slab')
+    expect(approachLead?.url).toBe('/media/biobuild-card-loop.mp4')
+    expect(biobuild?.gallery.some((item) => item.url === '/media/biobuild-hero-v2.jpg')).toBe(true)
+    expect(biobuild?.gallery.some((item) => item.url === '/media/biobuild-detail-v2.jpg')).toBe(
+      true,
+    )
+    expect(biobuild?.gallery.some((item) => item.url.includes('biobuild-materials-v2'))).toBe(
+      false,
+    )
+    expect(thumbs.map((item) => item.url)).toEqual([
+      '/media/biobuild-v3-07-curved-hollow-block-video-still.jpg',
+      '/media/biobuild-v3-11-torch-on-block-close.jpg',
+      '/media/biobuild-v3-12-torch-on-stacked-blocks.jpg',
+      '/media/biobuild-v3-13-torch-on-curved-block-wide.jpg',
+      '/media/biobuild-v3-08-crew-setting-cylinder-on-wall.jpg',
+      '/media/biobuild-v3-10-block-wall-courses-video-still.jpg',
     ])
-    expect(biobuild?.gallery.map((item) => item.url)).toEqual([
-      '/media/biobuild-hero-v2.jpg',
-      '/media/biobuild-materials-v2.jpg',
-      '/media/biobuild-card-loop.mp4',
-      '/media/biobuild-detail-v2.jpg',
-    ])
+
     const text = JSON.stringify(biobuild)
     expect(text).not.toContain('Plate 01')
     expect(text).not.toContain('Visual direction')
@@ -87,5 +103,6 @@ describe('portfolio content', () => {
     expect(text.toLowerCase()).not.toContain('hemp')
     expect(text.toLowerCase()).not.toContain('carbon')
     expect(text).toContain('75% lime, 25% cement')
+    expect(text).not.toMatch(/biobuild-v3-.*\.webp/)
   })
 })

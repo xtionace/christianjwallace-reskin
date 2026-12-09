@@ -12,13 +12,96 @@ import { BIOBUILD_FIRE_LOOP, BIOBUILD_FIRE_POSTER } from '@/content/portfolio'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { GatedLoopDiagram, TokenThemeDiagram } from '@/components/site/card-visuals'
-import { paragraphs, type Portfolio, type ProjectContent } from '@/content/types'
+import {
+  paragraphs,
+  type GalleryFit,
+  type Portfolio,
+  type ProjectContent,
+} from '@/content/types'
+
+function galleryItems(
+  project: ProjectContent,
+  placement: ProjectContent['gallery'][number]['placement'],
+  fit: GalleryFit = 'lead',
+) {
+  return project.gallery.filter((item) => {
+    if (item.placement !== placement) return false
+    const itemFit = item.fit ?? 'lead'
+    return itemFit === fit
+  })
+}
 
 function galleryFor(
   project: ProjectContent,
   placement: ProjectContent['gallery'][number]['placement'],
 ) {
-  return project.gallery.find((item) => item.placement === placement)
+  return galleryItems(project, placement, 'lead')[0]
+}
+
+function GallerySupportGrid({
+  items,
+}: {
+  items: ProjectContent['gallery']
+}) {
+  if (items.length === 0) return null
+  return (
+    <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.url}>
+          <figure className="overflow-hidden rounded-2xl border border-border">
+            <div className="relative aspect-[4/3]">
+              <Image
+                src={item.url}
+                alt={item.alt}
+                fill
+                loading="lazy"
+                className="object-cover"
+                sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 100vw"
+              />
+            </div>
+            {item.caption ? (
+              <figcaption className="border-t border-border bg-card px-4 py-3 font-mono text-[11px] tracking-[0.16em] text-muted-foreground/70 uppercase">
+                {item.caption}
+              </figcaption>
+            ) : null}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function GalleryThumbRow({
+  items,
+}: {
+  items: ProjectContent['gallery']
+}) {
+  if (items.length === 0) return null
+  return (
+    <ul className="mt-5 flex flex-wrap gap-3">
+      {items.map((item) => (
+        <li key={item.url} className="w-[7.5rem] sm:w-[8.5rem]">
+          <figure className="overflow-hidden rounded-xl border border-border">
+            <div className="relative h-40 w-full bg-card">
+              <Image
+                src={item.url}
+                alt={item.alt}
+                fill
+                loading="lazy"
+                className="object-cover"
+                sizes="136px"
+              />
+            </div>
+            {item.caption ? (
+              <figcaption className="border-t border-border bg-card px-2.5 py-2 text-[11px] leading-snug text-muted-foreground">
+                {item.caption}
+              </figcaption>
+            ) : null}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 export function CaseStudy({
@@ -30,8 +113,13 @@ export function CaseStudy({
 }) {
   const hero = galleryFor(project, 'hero')
   const problem = galleryFor(project, 'problem')
+  const problemSupport = galleryItems(project, 'problem', 'support')
+  const problemThumbs = galleryItems(project, 'problem', 'thumb')
   const approach = galleryFor(project, 'approach')
+  const approachThumbs = galleryItems(project, 'approach', 'thumb')
   const resultPhoto = galleryFor(project, 'result')
+  const resultSupport = galleryItems(project, 'result', 'support')
+  const resultThumbs = galleryItems(project, 'result', 'thumb')
   const sections = project.sections.map((section) => ({
     id: section.anchor,
     label: section.eyebrow || section.title,
@@ -201,6 +289,7 @@ export function CaseStudy({
                         src={problem.url}
                         alt={problem.alt}
                         fill
+                        loading="lazy"
                         className="object-cover"
                         sizes="(min-width: 1024px) 720px, 100vw"
                       />
@@ -211,47 +300,53 @@ export function CaseStudy({
                       </figcaption>
                     ) : null}
                   </figure>
+                  <GallerySupportGrid items={problemSupport} />
+                  <GalleryThumbRow items={problemThumbs} />
                 </Reveal>
               ) : null}
 
               {index === 1 && approach ? (
-                <Reveal delay={0.1} className="mt-10 grid gap-5 md:grid-cols-[1.2fr_1fr]">
-                  {project.caseSlug === 'biobuild' ? (
-                    <figure className="overflow-hidden rounded-2xl border border-border">
-                      <div className="relative aspect-[16/10] bg-card">
-                        <CardLoop
-                          src={BIOBUILD_FIRE_LOOP}
-                          poster={BIOBUILD_FIRE_POSTER}
+                <Reveal delay={0.1} className="mt-10">
+                  <div className="grid gap-5 md:grid-cols-[1.2fr_1fr]">
+                    {project.caseSlug === 'biobuild' ? (
+                      <figure className="overflow-hidden rounded-2xl border border-border">
+                        <div className="relative aspect-[16/10] bg-card">
+                          <CardLoop
+                            src={BIOBUILD_FIRE_LOOP}
+                            poster={BIOBUILD_FIRE_POSTER}
+                            alt={approach.alt}
+                          />
+                        </div>
+                        {approach.caption ? (
+                          <figcaption className="border-t border-border bg-card px-5 py-copy text-sm leading-relaxed text-muted-foreground">
+                            {approach.caption}
+                          </figcaption>
+                        ) : null}
+                      </figure>
+                    ) : (
+                      <figure className="relative min-h-64 overflow-hidden rounded-2xl border border-border">
+                        <Image
+                          src={approach.url}
                           alt={approach.alt}
+                          fill
+                          loading="lazy"
+                          className="object-cover"
+                          sizes="(min-width: 768px) 50vw, 100vw"
                         />
-                      </div>
-                      {approach.caption ? (
-                        <figcaption className="border-t border-border bg-card px-5 py-copy text-sm leading-relaxed text-muted-foreground">
-                          {approach.caption}
-                        </figcaption>
-                      ) : null}
-                    </figure>
-                  ) : (
-                    <figure className="relative min-h-64 overflow-hidden rounded-2xl border border-border">
-                      <Image
-                        src={approach.url}
-                        alt={approach.alt}
-                        fill
-                        className="object-cover"
-                        sizes="(min-width: 768px) 50vw, 100vw"
-                      />
-                    </figure>
-                  )}
-                  <ul className="grid gap-3">
-                    {project.highlights.map((highlight) => (
-                      <li key={highlight.title} className="luminous rounded-2xl bg-card p-5">
-                        <p className="font-display text-lg font-semibold text-foreground">
-                          {highlight.title}
-                        </p>
-                        <p className="mt-1 text-sm text-muted-foreground">{highlight.body}</p>
-                      </li>
-                    ))}
-                  </ul>
+                      </figure>
+                    )}
+                    <ul className="grid gap-3">
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight.title} className="luminous rounded-2xl bg-card p-5">
+                          <p className="font-display text-lg font-semibold text-foreground">
+                            {highlight.title}
+                          </p>
+                          <p className="mt-1 text-sm text-muted-foreground">{highlight.body}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <GalleryThumbRow items={approachThumbs} />
                 </Reveal>
               ) : null}
 
@@ -278,6 +373,7 @@ export function CaseStudy({
                         src={resultPhoto.url}
                         alt={resultPhoto.alt}
                         fill
+                        loading="lazy"
                         className="object-cover"
                         sizes="(min-width: 1024px) 720px, 100vw"
                       />
@@ -288,6 +384,8 @@ export function CaseStudy({
                       </figcaption>
                     ) : null}
                   </figure>
+                  <GallerySupportGrid items={resultSupport} />
+                  <GalleryThumbRow items={resultThumbs} />
                 </Reveal>
               ) : null}
 
