@@ -5,6 +5,7 @@ import type {
   ProjectContent,
   WorkStatus,
 } from '@/content/types'
+import { withBasePath } from '@/lib/base-path'
 
 /** Visible card chrome on the homepage rail and work index. Stored on each project. */
 export function projectChrome(status: WorkStatus): { statusLabel: string; mediaBadge: string } {
@@ -18,11 +19,37 @@ export function projectChrome(status: WorkStatus): { statusLabel: string; mediaB
 }
 
 /** Real San Carlos City build photos (Dec 4 2026). -v2 names bust the Next image cache. */
-export const BIOBUILD_HERO = '/media/biobuild-hero-v2.jpg'
-export const BIOBUILD_MATERIALS = '/media/biobuild-materials-v2.jpg'
-export const BIOBUILD_DETAIL = '/media/biobuild-detail-v2.jpg'
-export const BIOBUILD_FIRE_LOOP = '/media/biobuild-card-loop.mp4'
-export const BIOBUILD_FIRE_POSTER = '/media/biobuild-video-poster.jpg'
+export const BIOBUILD_HERO = withBasePath('/media/biobuild-hero-v2.jpg')
+export const BIOBUILD_MATERIALS = withBasePath('/media/biobuild-materials-v2.jpg')
+export const BIOBUILD_DETAIL = withBasePath('/media/biobuild-detail-v2.jpg')
+export const BIOBUILD_FIRE_LOOP = withBasePath('/media/biobuild-card-loop.mp4')
+export const BIOBUILD_FIRE_POSTER = withBasePath('/media/biobuild-video-poster.jpg')
+
+/** Approved v3 set (Dec 8 2026). -v3 names keep the image cache off older variants. */
+export const BIOBUILD_V3_01 = withBasePath('/media/biobuild-v3-01-block-closeup-two-holes.jpg')
+export const BIOBUILD_V3_02 = withBasePath('/media/biobuild-v3-02-block-texture-crew-holding.jpg')
+export const BIOBUILD_V3_03 = withBasePath('/media/biobuild-v3-03-curved-hollow-blocks-row.jpg')
+export const BIOBUILD_V3_04 = withBasePath('/media/biobuild-v3-04-crew-lifting-curved-block.jpg')
+export const BIOBUILD_V3_05 = withBasePath(
+  '/media/biobuild-v3-05-crew-holding-curved-block-side.jpg',
+)
+export const BIOBUILD_V3_06 = withBasePath(
+  '/media/biobuild-v3-06-circular-wall-blocks-cylinders.jpg',
+)
+export const BIOBUILD_V3_07 = withBasePath(
+  '/media/biobuild-v3-07-curved-hollow-block-video-still.jpg',
+)
+export const BIOBUILD_V3_08 = withBasePath(
+  '/media/biobuild-v3-08-crew-setting-cylinder-on-wall.jpg',
+)
+export const BIOBUILD_V3_09 = withBasePath('/media/biobuild-v3-09-plastered-round-wall-bamboo.jpg')
+export const BIOBUILD_V3_10 = withBasePath(
+  '/media/biobuild-v3-10-block-wall-courses-video-still.jpg',
+)
+export const BIOBUILD_V3_11 = withBasePath('/media/biobuild-v3-11-torch-on-block-close.jpg')
+export const BIOBUILD_V3_12 = withBasePath('/media/biobuild-v3-12-torch-on-stacked-blocks.jpg')
+export const BIOBUILD_V3_13 = withBasePath('/media/biobuild-v3-13-torch-on-curved-block-wide.jpg')
+export const BIOBUILD_V3_14 = withBasePath('/media/biobuild-v3-14-block-set-in-bamboo-frame.jpg')
 
 const emptyClosing: ProjectClosing = {
   eyebrow: '',
@@ -166,27 +193,27 @@ const biobuild: ProjectContent = {
   ],
   gallery: [
     {
-      url: BIOBUILD_HERO,
-      alt: 'Two workers finishing a poured concrete slab inside a raised bamboo frame in San Carlos City',
-      caption: 'Slab pour, San Carlos City',
-      placement: 'hero',
-    },
-    {
-      url: BIOBUILD_MATERIALS,
-      alt: 'Bamboo posts standing on concrete piers while the slab is poured around them',
-      caption: 'Post clusters on piers, slab pour',
+      url: BIOBUILD_V3_04,
+      alt: 'Crew member lifting a curved rice-husk fiber block with two round plugs on top, with a steel mold and wheelbarrow nearby',
+      caption: 'Made by hand in San Carlos City: a fresh curved block off the mold',
       placement: 'problem',
     },
     {
       url: BIOBUILD_FIRE_LOOP,
       alt: 'A rice-husk fiber block under a direct torch flame',
-      caption: 'Rice-husk fiber block under a direct flame.',
+      caption: 'Fire test: a rice-husk fiber block under a direct torch flame.',
       placement: 'approach',
     },
     {
-      url: BIOBUILD_DETAIL,
-      alt: 'Bamboo roof frame with beams joined at a post cluster',
-      caption: 'Bamboo roof frame, San Carlos City',
+      url: BIOBUILD_V3_06,
+      alt: 'Circular wall of tan and grey blocks with small cylinders along the top course under a blue tarp',
+      caption: 'Going up: a round wall laid in fiber blocks',
+      placement: 'result',
+    },
+    {
+      url: BIOBUILD_V3_09,
+      alt: 'Round building with a white plastered wall and blue and brown roof, bamboo poles beside it among trees',
+      caption: 'Finished: the same round building, plastered and roofed',
       placement: 'result',
     },
   ],

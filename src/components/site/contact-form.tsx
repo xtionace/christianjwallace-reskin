@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { COMPANY_MAX_LENGTH } from '@/lib/contact-constants'
+import { isPagesPreview } from '@/lib/preview'
 
 type FieldErrors = { name?: string; email?: string; company?: string; message?: string }
 
@@ -42,6 +43,7 @@ export function ContactForm({
   successBody,
   email,
 }: ContactFormProps) {
+  const pagesPreview = isPagesPreview()
   const [errors, setErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<string>()
   const [sent, setSent] = useState(false)
@@ -51,6 +53,11 @@ export function ContactForm({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (pagesPreview) {
+      setFormError('Contact form disabled on preview')
+      setSent(false)
+      return
+    }
     const form = event.currentTarget
     const data = new FormData(form)
     const name = String(data.get('name') ?? '').trim()
@@ -118,6 +125,9 @@ export function ContactForm({
         {title}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+      {pagesPreview ? (
+        <p className="mt-3 text-sm text-muted-foreground">Contact form disabled on preview</p>
+      ) : null}
 
       {sent ? (
         <Alert className="mt-8 border-moss/40 bg-moss/10 p-6">

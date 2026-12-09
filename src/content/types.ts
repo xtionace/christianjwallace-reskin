@@ -3,6 +3,8 @@ export type ProjectKind = 'case' | 'corporate' | 'card' | 'reserved'
 export type Accent = 'moss' | 'crimson' | 'gold'
 export type PlateAspect = 'wide' | 'landscape' | 'portrait'
 export type GalleryPlacement = 'hero' | 'problem' | 'approach' | 'result'
+/** Lead = section figure; support = medium grid; thumb = small video-still only. */
+export type GalleryFit = 'lead' | 'support' | 'thumb'
 
 export type Block = {
   key: string
@@ -94,7 +96,14 @@ export type ProjectContent = {
   sections: StudySection[]
   highlights: { title: string; body: string }[]
   facts: string[]
-  gallery: { url: string; alt: string; caption: string; placement: GalleryPlacement }[]
+  gallery: {
+    url: string
+    alt: string
+    caption: string
+    placement: GalleryPlacement
+    /** Defaults to lead when omitted. */
+    fit?: GalleryFit
+  }[]
   plates: { label: string; aspect: PlateAspect }[]
   nextHref: string
   nextIndex: string

@@ -2,6 +2,8 @@
 
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 
+import { withBasePath } from '@/lib/base-path'
+
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
 
 function subscribe(onChange: () => void) {
@@ -17,6 +19,8 @@ function prefersReducedMotion() {
 export function CardLoop({ src, poster, alt }: { src: string; poster: string; alt: string }) {
   const reduceMotion = useSyncExternalStore(subscribe, prefersReducedMotion, () => true)
   const frame = 'absolute inset-0 size-full object-contain object-center'
+  const mediaSrc = withBasePath(src)
+  const mediaPoster = withBasePath(poster)
 
   const videoRef = useRef<HTMLVideoElement>(null)
   useLayoutEffect(() => {
@@ -29,7 +33,7 @@ export function CardLoop({ src, poster, alt }: { src: string; poster: string; al
   }, [reduceMotion])
 
   if (reduceMotion) {
-    return <img src={poster} alt={alt} className={frame} />
+    return <img src={mediaPoster} alt={alt} className={frame} />
   }
 
   return (
@@ -40,11 +44,11 @@ export function CardLoop({ src, poster, alt }: { src: string; poster: string; al
       loop
       playsInline
       preload="none"
-      poster={poster}
+      poster={mediaPoster}
       aria-label={alt}
       className={frame}
     >
-      <source src={src} type="video/mp4" />
+      <source src={mediaSrc} type="video/mp4" />
     </video>
   )
 }
