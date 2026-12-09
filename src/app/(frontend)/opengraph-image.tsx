@@ -3,6 +3,8 @@ import { ImageResponse } from 'next/og'
 export const alt = 'Christian Wallace, principal software engineer'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
+// Required for `output: 'export'` (GitHub Pages preview); no runtime effect in server mode.
+export const dynamic = 'force-static'
 
 export default function OpenGraphImage() {
   return new ImageResponse(
