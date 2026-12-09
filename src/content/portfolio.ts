@@ -5,6 +5,7 @@ import type {
   ProjectContent,
   WorkStatus,
 } from '@/content/types'
+import { withBasePath } from '@/lib/base-path'
 
 /** Visible card chrome on the homepage rail and work index. Stored on each project. */
 export function projectChrome(status: WorkStatus): { statusLabel: string; mediaBadge: string } {
@@ -18,11 +19,11 @@ export function projectChrome(status: WorkStatus): { statusLabel: string; mediaB
 }
 
 /** Real San Carlos City build photos (Dec 4 2026). -v2 names bust the Next image cache. */
-export const BIOBUILD_HERO = '/media/biobuild-hero-v2.jpg'
-export const BIOBUILD_MATERIALS = '/media/biobuild-materials-v2.jpg'
-export const BIOBUILD_DETAIL = '/media/biobuild-detail-v2.jpg'
-export const BIOBUILD_FIRE_LOOP = '/media/biobuild-card-loop.mp4'
-export const BIOBUILD_FIRE_POSTER = '/media/biobuild-video-poster.jpg'
+export const BIOBUILD_HERO = withBasePath('/media/biobuild-hero-v2.jpg')
+export const BIOBUILD_MATERIALS = withBasePath('/media/biobuild-materials-v2.jpg')
+export const BIOBUILD_DETAIL = withBasePath('/media/biobuild-detail-v2.jpg')
+export const BIOBUILD_FIRE_LOOP = withBasePath('/media/biobuild-card-loop.mp4')
+export const BIOBUILD_FIRE_POSTER = withBasePath('/media/biobuild-video-poster.jpg')
 
 const emptyClosing: ProjectClosing = {
   eyebrow: '',
